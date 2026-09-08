@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>キャリドラ 営業管理</title>
+<!-- ホーム画面に追加した時にアプリっぽく動作させるための設定 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="キャリドラ">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzFhMWEyZSIvPjx0ZXh0IHg9IjkwIiB5PSIxMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjcyIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2M5YTg0YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0Q8L3RleHQ+PC9zdmc+">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iIzFhMWEyZSIvPjx0ZXh0IHg9IjE2IiB5PSIyMiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjYzlhODRjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DRDwvdGV4dD48L3N2Zz4=">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#f7f6f2;color:#1a1a2e;-webkit-tap-highlight-color:transparent}
+@supports (padding: max(0px)) {
+  .header{padding-top:max(11px, env(safe-area-inset-top))}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+}
+.header{background:#1a1a2e;padding:11px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#c9a84c;font-size:15px;font-weight:500}.logo-sub{color:rgba(255,255,255,0.35);font-size:10px}
+.kpi-bar{background:#16213e;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ki{display:flex;flex-direction:column;align-items:center}
+.kn{font-size:16px;font-weight:500;color:#c9a84c}.kl{font-size:10px;color:rgba(255,255,255,0.4)}
+.ksep{width:1px;height:26px;background:rgba(255,255,255,0.1)}
+.pace-row{background:#1a1a2e;padding:6px 16px;display:flex;align-items:center;gap:10px}
+.pl{color:rgba(255,255,255,0.5);font-size:11px;white-space:nowrap}
+.pt{flex:1;height:4px;background:rgba(255,255,255,0.12);border-radius:2px;overflow:hidden}
+.pf{height:100%;background:#c9a84c;border-radius:2px}
+.pp{color:#c9a84c;font-size:11px;font-weight:500;min-width:70px;text-align:right}
+.tabs{display:flex;background:#fff;border-bottom:1px solid #e2ddd4}
+.tb{padding:9px 14px;font-size:13px;color:#7a7060;background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tb.active{color:#1a1a2e;font-weight:500;border-bottom-color:#c9a84c}
+.main{padding:10px;background:#f7f6f2}
+.rk{display:inline-block;font-size:10px;padding:2px 6px;border-radius:3px;font-weight:700}
+.rk-A{background:#C6EFE2;color:#0F6E56;border:1px solid #0F6E56}
+.rk-B{background:#C2D9F7;color:#1554A0;border:1px solid #1554A0}
+.rk-C{background:#FFD9A8;color:#8B4500;border:1px solid #8B4500}
+.rk-D{background:#FFBDBD;color:#8B1A1A;border:1px solid #8B1A1A}
+.kanban{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.lane{background:#fff;border:0.5px solid #e2ddd4;border-radius:8px;min-height:160px;transition:background .15s,border-color .15s}
+.lane.drag-over{background:#fffef0;border-color:#c9a84c;border-width:1.5px}
+.lh{padding:7px 9px;border-bottom:0.5px solid #e2ddd4;display:flex;justify-content:space-between;align-items:center}
+.lt{font-size:11px;font-weight:500;color:#1a1a2e}.lc{font-size:10px;background:#f7f6f2;color:#7a7060;padding:1px 6px;border-radius:8px}
+.lb{padding:5px;min-height:40px}
+.kc{border-radius:6px;padding:7px;margin-bottom:5px;cursor:grab;user-select:none;border-left:3px solid transparent;transition:box-shadow .15s}
+.kc:active{cursor:grabbing}.kc.dragging{opacity:0.3}.kc:hover{box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.kc.rank-A{background:#EEF9F5;border-left-color:#0F6E56}
+.kc.rank-B{background:#EBF3FD;border-left-color:#1554A0}
+.kc.rank-C{background:#FFF4E8;border-left-color:#8B4500}
+.kc.rank-D{background:#FFECEC;border-left-color:#8B1A1A}
+.kc.won{border-left-color:#2e7d52!important;background:#eaf5ee!important}
+.kc.lost{border-left-color:#8B1A1A!important;background:#fceaea!important;opacity:.75}
+.kc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.kc-name{font-size:12px;font-weight:500;color:#1a1a2e}
+.kc-info{font-size:10px;color:#7a7060;line-height:1.7}
+.st{color:#c9a84c;font-size:10px}
+.lost-tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;margin-top:2px}
+.lost-tag.lost{color:#8B1A1A;background:#fdd}.lost-tag.cxl{color:#534ab7;background:#EEEDFE}
+.won-amount{font-size:10px;color:#2e7d52;font-weight:700}
+.next-date{font-size:9px;color:#c9a84c}
+.drop-hint{font-size:10px;color:#ccc;text-align:center;padding:8px 4px;border:1px dashed #ddd;border-radius:5px}
+@keyframes pulse-border{0%,100%{box-shadow:0 0 0 0 rgba(83,74,183,0.4)}50%{box-shadow:0 0 0 4px rgba(83,74,183,0.15)}}
+@keyframes pop-in{0%{opacity:0;transform:scale(0.9) translateY(-4px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.quick-popup{position:absolute;z-index:200;background:#fff;border:1px solid #534ab7;border-radius:10px;padding:14px 16px;box-shadow:0 8px 24px rgba(83,74,183,0.18);animation:pop-in 0.15s ease;min-width:220px;}
+.quick-popup-title{font-size:11px;font-weight:600;color:#534ab7;margin-bottom:10px;}
+.quick-popup-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.quick-popup-label{font-size:10px;color:#7a7060;width:36px;}
+.quick-popup-btn{margin-top:8px;width:100%;padding:6px;background:#534ab7;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;}
+.date-inp{cursor:pointer;}
+tr.row-won td{background:#ffc8c8!important}
+tr.row-won input,tr.row-won select{background:#ffc8c8!important;color:#8B1A1A!important;border-color:#f09595!important}
+tr.row-lost td{background:#c8c4c0!important}
+tr.row-lost input,tr.row-lost select{background:#c8c4c0!important;color:#888!important;border-color:#b0aca8!important}
+.sheet-wrap{overflow-x:auto;overflow-y:visible;background:#fff;border:0.5px solid #e2ddd4;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+th{background:#1a1a2e;color:rgba(255,255,255,0.8);padding:7px 6px;text-align:center;font-weight:500;font-size:11px;white-space:nowrap}
+td{padding:5px 4px;border-bottom:0.5px solid #eee;text-align:center;color:#1a1a2e;vertical-align:middle}
+tr:hover td{background:#fffef4}
+td input[type=text],td select{width:100%;border:none;background:transparent;font-size:12px;color:#1a1a2e;text-align:center;padding:1px 2px;outline:none;cursor:pointer}
+td input[type=text]:focus,td select:focus{background:#fffde7;border-bottom:1.5px solid #c9a84c}
+td.name-cell{text-align:left;padding-left:8px}
+td.name-cell input{text-align:left;font-weight:500}
+.rc-A{background:#C6EFE2}.rc-B{background:#C2D9F7}.rc-C{background:#FFD9A8}.rc-D{background:#FFBDBD}
+.add-row-btn{display:flex;align-items:center;gap:6px;padding:8px 12px;font-size:12px;color:#7a7060;cursor:pointer;background:none;border:none;border-top:0.5px solid #e2ddd4;width:100%}
+.add-row-btn:hover{background:#f7f6f2;color:#1a1a2e}
+.cal-display{font-size:11px;color:#1a1a2e;cursor:pointer;padding:2px 4px;border-radius:3px;white-space:nowrap;display:block;text-align:center}
+.cal-display:hover{background:#fffde7}
+.cal-popup{position:absolute;top:110%;left:0;z-index:999;background:#fff;border:0.5px solid #e2ddd4;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.15);padding:10px;width:200px}
+.cal-popup.r{left:auto;right:0}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cal-title{font-size:11px;font-weight:500;color:#1a1a2e}
+.cal-nav{background:none;border:none;cursor:pointer;color:#7a7060;font-size:13px;padding:1px 6px;border-radius:3px}
+.cal-nav:hover{background:#f7f6f2}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.cd{font-size:10px;text-align:center;padding:3px 1px;border-radius:3px;cursor:pointer;color:#1a1a2e}
+.cd:hover{background:#f7f6f2}.cd.dow{color:#7a7060;cursor:default}
+.cd.today{color:#c9a84c;font-weight:700}.cd.sel{background:#1a1a2e;color:#c9a84c;font-weight:700}.cd.emp{cursor:default}
+.drop-modal-bg{position:fixed;inset:0;background:rgba(22,33,62,0.5);display:flex;align-items:center;justify-content:center;z-index:200}
+.drop-modal{background:#fff;border-radius:12px;border-top:3px solid #c9a84c;padding:20px;width:300px;box-shadow:0 8px 32px rgba(0,0,0,0.2)}
+.drop-modal h3{font-size:14px;font-weight:500;color:#1a1a2e;margin-bottom:4px}
+.drop-modal-sub{font-size:11px;color:#7a7060;margin-bottom:14px}
+.drop-modal label{font-size:11px;color:#7a7060;display:block;margin-bottom:4px;margin-top:10px}
+.drop-modal input[type=text],.drop-modal input[type=number]{width:100%;padding:7px 10px;font-size:13px;border:0.5px solid #e2ddd4;border-radius:6px;color:#1a1a2e;background:#fff}
+.drop-modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.dm-btn{padding:6px 16px;font-size:12px;border-radius:6px;cursor:pointer;border:none;font-weight:500}
+.dm-btn.primary{background:#1a1a2e;color:#c9a84c}
+.dm-btn.secondary{background:#f7f6f2;color:#7a7060;border:0.5px solid #e2ddd4}
+.lost-type-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lt-btn{padding:8px;font-size:12px;border:1.5px solid #e2ddd4;border-radius:6px;background:#fff;cursor:pointer;text-align:center;font-weight:500;color:#7a7060}
+.lt-btn.sel-lost{border-color:#8B1A1A;background:#fceaea;color:#8B1A1A}
+.lt-btn.sel-cxl{border-color:#534ab7;background:#EEEDFE;color:#534ab7}
+.db-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.db-block{background:#fff;border:0.5px solid #e2ddd4;border-radius:8px;padding:12px}
+.db-block.full{grid-column:1/-1}
+.db-label{font-size:10px;color:#7a7060;font-weight:500;letter-spacing:.04em;margin-bottom:10px;text-transform:uppercase}
+.funnel-row{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.funnel-row:last-child{margin-bottom:0}
+.f-lbl{font-size:11px;color:#7a7060;width:84px;flex-shrink:0}
+.f-track{flex:1;height:14px;background:#f7f6f2;border-radius:3px;overflow:hidden}
+.f-bar{height:100%;border-radius:3px}
+.f-pct{font-size:11px;font-weight:500;width:36px;text-align:right;flex-shrink:0}
+.f-cnt{font-size:10px;color:#7a7060;width:40px;flex-shrink:0}
+.rank-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rcard{border-radius:6px;padding:8px;text-align:center;border:1px solid}
+.rcard.A{background:#C6EFE2;border-color:#0F6E56}.rcard.B{background:#C2D9F7;border-color:#1554A0}
+.rcard.C{background:#FFD9A8;border-color:#8B4500}.rcard.D{background:#FFBDBD;border-color:#8B1A1A}
+.rcard-lbl{font-size:10px;font-weight:700;margin-bottom:3px}
+.rcard.A .rcard-lbl{color:#0F6E56}.rcard.B .rcard-lbl{color:#1554A0}
+.rcard.C .rcard-lbl{color:#8B4500}.rcard.D .rcard-lbl{color:#8B1A1A}
+.rcard-val{font-size:17px;font-weight:500;color:#1a1a2e}.rcard-sub{font-size:10px;color:#7a7060}
+.sc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.sc-col{text-align:center}.sc-lbl{font-size:10px;color:#7a7060;margin-bottom:4px}
+.sc-bwrap{height:50px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:3px}
+.sc-bar{width:22px;border-radius:3px 3px 0 0}
+.sc-val{font-size:11px;font-weight:500}.sc-cnt{font-size:10px;color:#7a7060}
+.tgt-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tgt-row label{font-size:11px;color:#7a7060}
+.tgt-row input{padding:5px 8px;font-size:13px;border:0.5px solid #e2ddd4;border-radius:5px;width:110px;color:#1a1a2e}
+.tgt-row button{padding:5px 12px;font-size:12px;background:#1a1a2e;color:#c9a84c;border:none;border-radius:5px;cursor:pointer}
+.tgt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.tgt-card{background:#f7f6f2;border-radius:6px;padding:8px 10px}
+.tgt-card-lbl{font-size:10px;color:#7a7060;margin-bottom:2px}
+.tgt-card-val{font-size:18px;font-weight:500}
+.tgt-card-sub{font-size:10px;color:#7a7060;margin-top:2px}
+.ptrack{height:6px;background:#f7f6f2;border-radius:3px;overflow:hidden}
+.pfill{height:100%;border-radius:3px}
+.plabel{display:flex;justify-content:space-between;font-size:10px;color:#7a7060;margin-bottom:3px}
+.month-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.month-tb{padding:4px 12px;font-size:12px;border:0.5px solid #e2ddd4;border-radius:20px;background:#fff;color:#7a7060;cursor:pointer}
+.month-tb.active{background:#1a1a2e;color:#c9a84c;border-color:#1a1a2e}
+</style>
+</head>
+<body>
+<div class="header">
+  <div><div class="logo">キャリドラ 営業管理</div><div class="logo-sub">Sales Pipeline</div></div>
+  <div id="hdate" style="color:rgba(255,255,255,0.3);font-size:10px"></div>
+</div>
+<div class="kpi-bar" id="kpi-bar"></div>
+<div class="pace-row" id="pace-row"></div>
+<div class="tabs">
+  <button class="tb active" id="tb-d" onclick="showTab('dash')">ダッシュボード</button>
+  <button class="tb" id="tb-w" onclick="showTab('weekly')">週次</button>
+  <button class="tb" id="tb-k" onclick="showTab('kanban')">カンバン</button>
+  <button class="tb" id="tb-c" onclick="showTab('client')">顧客情報</button>
+  <button class="tb" id="tb-s" onclick="showTab('schedule')">スケジュール</button>
+</div>
+<div class="main" id="main-area"></div>
+<div id="drop-modal"></div>
+<script>
+const STAGES=['カウ','再カウ','再々カウ','クロ','再クロ'];
+const LANE_KEYS=[...STAGES,'won','lost'];
+const LANE_NAMES=[...STAGES,'成約','失注'];
+const LOST_REASONS=['現職残留','一人でやってみる','エージェント使ってみる','金策ネック','音信不通','タイミング','その他'];
+const KEY='cd11';
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch{return[];}}
+function save(d){localStorage.setItem(KEY,JSON.stringify(d));}
+function loadGoal(){return parseInt(localStorage.getItem('cd_goal11')||'0')||0;}
+function saveGoal(v){localStorage.setItem('cd_goal11',String(v));}
+function simLoad(k,def){return parseInt(localStorage.getItem(k)||String(def))||def;}
+function simSave(k,v){localStorage.setItem(k,parseInt(v)||0);}
+function pct(a,b){return b>0?Math.round(a/b*100):0;}
+function isoToday(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function addDays(iso,n){var p=iso.split('-').map(Number);var d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+function toISO(s){
+  if(!s)return '';
+  s=String(s).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  if(s.indexOf('-')!==-1){var p=s.split('-');if(p.length>=3)return p[0]+'-'+p[1].padStart(2,'0')+'-'+p[2].padStart(2,'0');}
+  if(s.indexOf('/')!==-1){var p=s.split('/');var cy=new Date().getFullYear();return cy+'-'+p[0].padStart(2,'0')+'-'+(p[1]||'01').padStart(2,'0');}
+  return s;
+}
+function disp(s){if(!s)return '';var iso=toISO(s);var p=iso.split('-');return p.length===3?p[1]+'/'+p[2]:s;}
+function getMonth(s){if(!s)return '';var iso=toISO(s);var p=iso.split('-');return p.length>=2?p[0]+'-'+p[1].padStart(2,'0'):'';}
+function monthLabel(ym){if(!ym)return '';var p=ym.split('-');return parseInt(p[1])+'月';}
+
+var currentMonth=getMonth(isoToday());
+var currentTab='dash';
+var dragId=null;
+var calState=null;
+var pendingDrop=null;
+var selLostTypeVal='lost';
+var modalCalYear=2025,modalCalMonth=4,modalCalSel='';
+
+
+// 顔写真管理
+function getPhotoKey(id){return 'photo_'+id;}
+
+function savePhoto(id,dataUrl){
+  try{localStorage.setItem(getPhotoKey(id),dataUrl);}catch(e){alert('写真の保存に失敗しました（容量不足の可能性）');}
+}
+
+function getPhoto(id){
+  try{return localStorage.getItem(getPhotoKey(id))||'';}catch(e){return '';}
+}
+
+function compressAndSave(id,file){
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      var canvas=document.createElement('canvas');
+      var MAX=120;
+      var w=img.width,h=img.height;
+      if(w>h){if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}}
+      else{if(h>MAX){w=Math.round(w*MAX/h);h=MAX;}}
+      canvas.width=w;canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      var dataUrl=canvas.toDataURL('image/jpeg',0.7);
+      savePhoto(id,dataUrl);
+      // 表示を更新
+      var el=document.getElementById('photo-'+id);
+      if(el)el.src=dataUrl;
+      var ph=document.getElementById('photo-ph-'+id);
+      if(ph)ph.style.display='none';
+      var ci=document.getElementById('photo-ci-'+id);
+      if(ci){ci.style.backgroundImage='url('+dataUrl+')';ci.style.backgroundSize='cover';}
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openPhotoUpload(id){
+  var inp=document.createElement('input');
+  inp.type='file';inp.accept='image/*';
+  inp.onchange=function(){if(inp.files[0])compressAndSave(id,inp.files[0]);};
+  inp.click();
+}
+
+function showQuickPopup(cid){
+  var existing=document.getElementById('quick-popup-'+cid);
+  if(existing)existing.remove();
+  var row=document.getElementById('cr-'+cid);
+  if(!row)return;
+  var cases=load();
+  var c=cases.find(function(x){return x.id===cid;});
+  if(!c||!c.name)return;
+
+  var popup=document.createElement('div');
+  popup.id='quick-popup-'+cid;
+  popup.className='quick-popup';
+
+  var tmVals=[0,10,20,30,40,50,60,70,80,90,100];
+
+  popup.innerHTML='<div class="quick-popup-title">'+c.name+'さんの情報を入力</div>'+
+    '<div class="quick-popup-row"><span class="quick-popup-label">アポ日</span>'+
+    '<input type="date" id="qp-date-'+cid+'" value="'+(c.date||'')+'" style="border:0.5px solid #e2ddd4;border-radius:5px;padding:3px 6px;font-size:11px;flex:1"></div>'+
+    '<div class="quick-popup-row"><span class="quick-popup-label" style="color:#2e7d52">TM</span>'+
+    '<select id="qp-tm-'+cid+'" style="border:0.5px solid #e2ddd4;border-radius:5px;padding:3px;font-size:11px;flex:1;color:#2e7d52">'+
+    tmVals.map(function(v){return '<option value="'+v+'"'+(v==(c.tm||0)?' selected':'')+'>'+v+'</option>';}).join('')+
+    '</select></div>'+
+    '<div class="quick-popup-row"><span class="quick-popup-label" style="color:#8B1A1A">JM</span>'+
+    '<select id="qp-jm-'+cid+'" style="border:0.5px solid #e2ddd4;border-radius:5px;padding:3px;font-size:11px;flex:1;color:#8B1A1A">'+
+    tmVals.map(function(v){return '<option value="'+v+'"'+(v==(c.jm||0)?' selected':'')+'>'+v+'</option>';}).join('')+
+    '</select></div>'+
+    '<button class="quick-popup-btn" id="qp-btn-'+cid+'">保存 →</button>';
+
+  // Position below name cell
+  var nameCell=row.querySelector('.name-cell');
+  if(nameCell){
+    var rect=nameCell.getBoundingClientRect();
+    var scrollTop=window.scrollY||document.documentElement.scrollTop;
+    popup.style.cssText+='top:'+(rect.bottom+scrollTop+4)+'px;left:'+rect.left+'px;';
+  }
+  document.body.appendChild(popup);
+
+  // Button click
+  var btn=document.getElementById('qp-btn-'+cid);
+  if(btn)btn.onclick=function(){saveQuickPopup(cid);};
+
+  // Close on outside click
+  setTimeout(function(){
+    document.addEventListener('mousedown',function handler(e){
+      if(!popup.contains(e.target)){popup.remove();document.removeEventListener('mousedown',handler);}
+    });
+  },100);
+}
+
+function saveQuickPopup(cid){
+  var dateEl=document.getElementById('qp-date-'+cid);
+  var tmEl=document.getElementById('qp-tm-'+cid);
+  var jmEl=document.getElementById('qp-jm-'+cid);
+  if(!dateEl||!tmEl||!jmEl)return;
+  var cases=load();
+  var i=cases.findIndex(function(x){return x.id===cid;});
+  if(i>=0){
+    if(dateEl.value)cases[i].date=dateEl.value;
+    cases[i].tm=parseInt(tmEl.value);
+    cases[i].jm=parseInt(jmEl.value);
+    cases[i].rank=rankFromTMJM(cases[i].tm,cases[i].jm);
+    save(cases);
+  }
+  var popup=document.getElementById('quick-popup-'+cid);
+  if(popup)popup.remove();
+  renderKPI();renderClient();
+}
+
+function rankFromTMJM(tm,jm){
+  var sum=(tm||0)+(jm||0);
+  if(sum>=170)return 'A';
+  if(sum>=130)return 'B';
+  return 'C';
+}
+
+function migrate(){
+  var cases=load();var changed=false;
+  var todayM=isoToday();
+  cases.forEach(function(c){
+    // 1. 日付フォーマット正規化（スラッシュ→ISO、2025→2026）
+    ['date','wonDate','rekauDate','kuroDate'].forEach(function(f){
+      if(c[f]){
+        var iso=toISO(c[f]);
+        if(iso.startsWith('2025-'))iso=iso.replace('2025-','2026-');
+        if(iso!==c[f]){c[f]=iso;changed=true;}
+      }
+    });
+    // 2. 型修正
+    if(typeof c.amount==='string'){c.amount=parseInt(c.amount)||0;changed=true;}
+    if(!c.lostReason){c.lostReason='';changed=true;}
+    if(!c.nextDate){c.nextDate='';changed=true;}
+    if(c.rekauDate===undefined){c.rekauDate='';changed=true;}
+    if(c.kuroNextDate===undefined){c.kuroNextDate='';changed=true;}
+    if(c.genchiDate===undefined){c.genchiDate='';changed=true;}
+    if(c.genchiDone===undefined){c.genchiDone=false;changed=true;}
+    if(c.rekuroDone===undefined){c.rekuroDone=false;changed=true;}
+    if(c.tm===undefined){c.tm=0;changed=true;}
+    if(c.jm===undefined){c.jm=0;changed=true;}
+    if(c.re2kauDone===undefined){c.re2kauDone=false;changed=true;}
+    if(c.kuroDate===undefined){c.kuroDate='';changed=true;}
+    if(c.rekauDone===undefined){c.rekauDone=false;changed=true;}
+    if(c.kuroDone===undefined){c.kuroDone=false;changed=true;}
+    // 3. 失注案件：lostStageに応じて不要な日付をクリア
+    if(c.status==='lost'){
+      if(c.lostStage==='カウ'){
+        // カウ失注：再カウ・クロ未実施
+        if(c.rekauDate||c.kuroDate||c.rekauDone||c.kuroDone){
+          c.rekauDate='';c.kuroDate='';c.rekauDone=false;c.kuroDone=false;changed=true;
+        }
+      } else if(c.lostStage==='再カウ'||c.lostStage==='再々カウ'){
+        // 再カウ失注：クロ未実施
+        if(c.kuroDate||c.kuroDone){c.kuroDate='';c.kuroDone=false;changed=true;}
+      }
+      // クロ失注：kuroDoneはチェックボックスで管理、自動でtrueにしない
+      // rekauDoneは日付ベース
+    }
+  });
+  if(changed)save(cases);
+}
+
+
+function getMonths(){
+  var cases=load();var ms={};
+  cases.forEach(function(c){if(c.date)ms[getMonth(c.date)]=1;});
+  var arr=Object.keys(ms).filter(Boolean).sort();
+  if(!arr.length)arr=[getMonth(isoToday())];
+  return arr;
+}
+function monthCases(){return load().filter(function(c){return getMonth(c.date)===currentMonth;});}
+
+function calcKPI(){
+  var mc=monthCases();
+  var mWon=mc.filter(function(c){return c.status==='won';});
+  var mLost=mc.filter(function(c){return c.status==='lost';});
+  var mDecided=mWon.length+mLost.length;
+  var rate=mDecided>0?mWon.length/mDecided:null;
+  var allWon=load().filter(function(c){return c.status==='won';});
+  var wonThisMonth=allWon.filter(function(c){return getMonth(c.wonDate)===currentMonth;});
+  var revenue=wonThisMonth.reduce(function(s,c){return s+(c.amount||0);},0);
+  var active=mc.filter(function(c){return c.status==='active';});
+  // 通常アポ成約率
+  var futuMc=mc.filter(function(c){return c.type==='通常アポ';});
+  var futuWon=futuMc.filter(function(c){return c.status==='won';}).length;
+  var futuDecided=futuMc.filter(function(c){return c.status!=='active';}).length;
+  var futuRate=futuDecided>0?futuWon/futuDecided:null;
+  // トレアポ成約率
+  var toreMc=mc.filter(function(c){return c.type==='トレアポ';});
+  var toreWon=toreMc.filter(function(c){return c.status==='won';}).length;
+  var toreDecided=toreMc.filter(function(c){return c.status!=='active';}).length;
+  var toreRate=toreDecided>0?toreWon/toreDecided:null;
+  return {
+    total:load().length, won:mWon.length, wonThisMonth:wonThisMonth.length, revenue:revenue,
+    decided:mDecided, rate:rate,
+    futuRate:futuRate, toreRate:toreRate,
+    cau:active.filter(function(c){return c.stage==='カウ';}).length,
+    rekau:active.filter(function(c){return c.stage==='再カウ'||c.stage==='再々カウ';}).length,
+    kuro:active.filter(function(c){return c.stage==='クロ'||c.stage==='再クロ';}).length
+  };
+}
+
+function renderKPI(){
+  var k=calcKPI();
+  var rs=k.rate!==null?Math.round(k.rate*100)+'%':'—';
+  var rc=k.rate===null?'rgba(255,255,255,0.5)':k.rate>=1/3?'#7be8a8':k.rate>=0.2?'#f0d080':'#f08080';
+  var revStr=k.revenue>0?'¥'+(k.revenue/10000).toFixed(0)+'万':'¥0';
+  document.getElementById('kpi-bar').innerHTML=
+    '<div class="ki"><div class="kn">'+k.total+'</div><div class="kl">総案件</div></div><div class="ksep"></div>'+
+    '<div class="ki"><div class="kn" style="color:#aaa">'+k.cau+'</div><div class="kl">カウ</div></div>'+
+    '<div class="ki"><div class="kn" style="color:#aaa">'+k.rekau+'</div><div class="kl">再カウ</div></div>'+
+    '<div class="ki"><div class="kn" style="color:#aaa">'+k.kuro+'</div><div class="kl">クロ</div></div><div class="ksep"></div>'+
+    '<div class="ki"><div class="kn" style="color:#7be8a8">'+k.won+'</div><div class="kl">'+monthLabel(currentMonth)+'成約</div></div><div class="ksep"></div>'+
+    '<div class="ki"><div class="kn" style="color:#7be8a8">'+revStr+'</div><div class="kl">'+monthLabel(currentMonth)+'売上</div></div><div class="ksep"></div>'+
+    '<div class="ki"><div class="kn" style="color:'+rc+'">'+rs+'</div><div class="kl">成約率</div></div>'+
+    '<div class="ki"><div class="kn" style="color:'+(k.futuRate!==null?(k.futuRate>=1/3?'#7be8a8':k.futuRate>=0.2?'#f0d080':'#f08080'):'rgba(255,255,255,0.5)')+'">'+(k.futuRate!==null?Math.round(k.futuRate*100)+'%':'—')+'</div><div class="kl">通常</div></div>'+
+    '<div class="ki"><div class="kn" style="color:'+(k.toreRate!==null?(k.toreRate>=1/3?'#7be8a8':k.toreRate>=0.2?'#f0d080':'#f08080'):'rgba(255,255,255,0.5)')+'">'+(k.toreRate!==null?Math.round(k.toreRate*100)+'%':'—')+'</div><div class="kl">トレ</div></div><div class="ksep"></div>'+
+    '<div class="ki"><div class="kn" style="color:rgba(255,255,255,0.35)">33%</div><div class="kl">目標</div></div>';
+  var tgt=k.decided>0?Math.ceil(k.decided/3):1;
+  var p=Math.min(100,k.decided>0?Math.round(k.won/tgt*100):0);
+  document.getElementById('pace-row').innerHTML=
+    '<div class="pl">3回に1成約（'+monthLabel(currentMonth)+'）</div>'+
+    '<div class="pt"><div class="pf" style="width:'+p+'%"></div></div>'+
+    '<div class="pp">'+k.won+'/'+tgt+'件 '+p+'%</div>';
+}
+
+function showTab(t){
+  currentTab=t;calState=null;
+  ['d','w','k','c','s'].forEach(function(x){document.getElementById('tb-'+x).classList.toggle('active',({'dash':'d','weekly':'w','kanban':'k','client':'c','schedule':'s'})[t]===x);});
+  renderMain();
+}
+function renderMain(){
+  if(currentTab==='dash')renderDash();
+  else if(currentTab==='weekly')renderWeekly();
+  else if(currentTab==='kanban')renderKanban();
+  else if(currentTab==='schedule')renderSchedule();
+  else renderClient();
+}
+function setMonth(m){currentMonth=m;renderKPI();renderMain();}
+function addPrevMonth(){
+  var months=getMonths();var first=months[0]||getMonth(isoToday());
+  var p=first.split('-').map(Number);var nm=p[1]===1?12:p[1]-1,ny=p[1]===1?p[0]-1:p[0];
+  currentMonth=ny+'-'+String(nm).padStart(2,'0');renderKPI();renderMain();
+}
+function addNextMonth(){
+  var months=getMonths();var last=months[months.length-1]||getMonth(isoToday());
+  var p=last.split('-').map(Number);var nm=p[1]===12?1:p[1]+1,ny=p[1]===12?p[0]+1:p[0];
+  currentMonth=ny+'-'+String(nm).padStart(2,'0');renderKPI();renderMain();
+}
+
+/* DROP MODAL */
+function showDropModal(id,targetKey){
+  pendingDrop={id:id,targetKey:targetKey};
+  var c=load().find(function(x){return x.id===id;});
+  if(!c)return;
+  var isWon=targetKey==='won',isLost=targetKey==='lost';
+  selLostTypeVal='lost';modalCalSel='';
+  var d=new Date();modalCalYear=d.getFullYear();modalCalMonth=d.getMonth();
+  var fields='';
+  if(isWon){
+    modalCalSel=isoToday();
+    fields='<label>成約日</label>'+
+      '<div id="ca-modal-wonDate" style="position:relative">'+
+      '<input type="text" id="dm-wonDate" value="'+disp(isoToday())+'" readonly style="cursor:pointer;background:#fffde7" onclick="openCalModal(\'wonDate\')">'+
+      '<div id="cal-anchor-wonDate"></div></div>'+
+      '<label>売上金額（円）</label>'+
+      '<input type="number" id="dm-amount" placeholder="例：980000" min="0">';
+  } else if(isLost){
+    fields='<label>種別</label>'+
+      '<div class="lost-type-row">'+
+      '<button class="lt-btn sel-lost" id="lt-lost" onclick="selLT(\'lost\')">失注</button>'+
+      '<button class="lt-btn" id="lt-cxl" onclick="selLT(\'cxl\')">事前CXL</button></div>'+
+      '<label>失注日</label>'+
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">'+
+      '<div id="ca-modal-lostDate" style="position:relative;flex:1">'+
+      '<input type="text" id="dm-lostDate" value="'+disp(isoToday())+'" readonly style="cursor:pointer;background:#fffde7;width:100%" onclick="openCalModal(\'lostDate\')">'+
+      '<div id="cal-anchor-lostDate"></div></div>'+
+      '<label style="display:flex;align-items:center;gap:4px;font-size:12px;color:#1a1a2e;white-space:nowrap"><input type="checkbox" id="dm-lostStageDone" style="width:16px;height:16px"> ステージ実施済み</label>'+
+      '</div>'+
+      '<label>失注理由</label>'+
+      '<select id="dm-lostReason" style="width:100%;padding:7px 10px;font-size:13px;border:0.5px solid #e2ddd4;border-radius:6px;color:#1a1a2e;background:#fff">'+
+      '<option value="">選択してください</option>'+
+      LOST_REASONS.map(function(r){return '<option>'+r+'</option>';}).join('')+
+      '</select>'+
+      '<label>メモ（任意）</label>'+
+      '<input type="text" id="dm-memo" placeholder="補足など">';
+  } else {
+    // 前ステージの実施日ラベル（どこから来たか）
+    var prevJissiMap={'カウ':'カウ実施日','再カウ':'再カウ実施日','再々カウ':'再カウ実施日','クロ':'クロ実施日','再クロ':'クロ実施日'};
+    var jissiLabel=prevJissiMap[c.stage]||'実施日';
+    var nextYoteiMap={'再カウ':'再カウ予定日','再々カウ':'再カウ予定日','クロ':'クロ予定日','再クロ':'クロ予定日','成約':'成約日'};
+    var nextLabel=(nextYoteiMap[targetKey]||targetKey+'予定日')+'（任意）';
+    modalCalSel=isoToday();
+    // カウ→再カウの場合は実施日不要（アポ日が実施日）
+    // カウ方向への移動（戻る）は実施日不要
+    var isKauToRekau=(targetKey==='カウ'||targetKey==='再カウ'||targetKey==='再々カウ'||targetKey==='言質');
+    fields=(isKauToRekau?'':
+      '<label>'+jissiLabel+'</label>'+
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">'+
+      '<div id="ca-modal-jissiDate" style="position:relative;flex:1">'+
+      '<input type="text" id="dm-jissiDate" value="'+disp(isoToday())+'" readonly style="cursor:pointer;background:#fffde7;width:100%" placeholder="カレンダーで選択" onclick="openCalModal(\'jissiDate\')">'+
+      '<div id="cal-anchor-jissiDate"></div></div>'+
+      '<label style="display:flex;align-items:center;gap:4px;font-size:12px;color:#1a1a2e;white-space:nowrap"><input type="checkbox" id="dm-jissiDone" style="width:16px;height:16px"> 実施済み</label>'+
+      '</div>')+
+      '<label>'+nextLabel+'</label>'+
+      '<div id="ca-modal-nextDate" style="position:relative">'+
+      '<input type="text" id="dm-nextDate" value="" readonly style="cursor:pointer;background:#f7f6f2" placeholder="カレンダーで選択" onclick="openCalModal(\'nextDate\')">'+
+      '<div id="cal-anchor-nextDate"></div></div>';
+  }
+  document.getElementById('drop-modal').innerHTML=
+    '<div class="drop-modal-bg" onclick="cancelDrop()">'+
+    '<div class="drop-modal" onclick="event.stopPropagation()">'+
+    '<h3>'+c.name+' → '+(isWon?'成約':isLost?'失注':targetKey)+'</h3>'+
+    '<div class="drop-modal-sub">'+(isWon?'売上を記録してください':isLost?'種別・理由を選択':'ステージ日付と次回アポ日を設定')+'</div>'+
+    fields+
+    '<div class="drop-modal-btns">'+
+    '<button class="dm-btn secondary" onclick="cancelDrop()">キャンセル</button>'+
+    '<button class="dm-btn primary" onclick="confirmDrop()">確定</button>'+
+    '</div></div></div>';
+}
+function selLT(type){
+  selLostTypeVal=type;
+  document.getElementById('lt-lost').className='lt-btn'+(type==='lost'?' sel-lost':'');
+  document.getElementById('lt-cxl').className='lt-btn'+(type==='cxl'?' sel-cxl':'');
+}
+function openCalModal(field){
+  var anchor=document.getElementById('cal-anchor-'+field);
+  if(!anchor)return;
+  renderModalCal(field);
+}
+function renderModalCal(field){
+  var anchor=document.getElementById('cal-anchor-'+field);
+  if(!anchor)return;
+  var mN=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  var lastDay=new Date(modalCalYear,modalCalMonth+1,0).getDate();
+  var startDow=new Date(modalCalYear,modalCalMonth,1).getDay();
+  var todayStr=isoToday();
+  var days='<div class="cd dow">日</div><div class="cd dow">月</div><div class="cd dow">火</div><div class="cd dow">水</div><div class="cd dow">木</div><div class="cd dow">金</div><div class="cd dow">土</div>';
+  for(var i=0;i<startDow;i++)days+='<div class="cd emp"></div>';
+  for(var dd=1;dd<=lastDay;dd++){
+    var iso=modalCalYear+'-'+String(modalCalMonth+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
+    days+='<div class="cd'+(iso===todayStr?' today':'')+(iso===modalCalSel?' sel':'')+'" onclick="pickModalDate(\''+iso+'\',\''+field+'\')">'+dd+'</div>';
+  }
+  anchor.innerHTML='<div style="border:0.5px solid #e2ddd4;border-radius:6px;padding:8px;margin-top:4px;background:#fff">'+
+    '<div class="cal-head">'+
+    '<button class="cal-nav" onclick="modalCalNav(-1,\''+field+'\')">‹</button>'+
+    '<span class="cal-title">'+modalCalYear+'年 '+mN[modalCalMonth]+'</span>'+
+    '<button class="cal-nav" onclick="modalCalNav(1,\''+field+'\')">›</button>'+
+    '</div><div class="cal-grid">'+days+'</div></div>';
+}
+function modalCalNav(dir,field){
+  modalCalMonth+=dir;
+  if(modalCalMonth>11){modalCalMonth=0;modalCalYear++;}
+  if(modalCalMonth<0){modalCalMonth=11;modalCalYear--;}
+  renderModalCal(field);
+}
+function pickModalDate(iso,field){
+  modalCalSel=iso;
+  var inp=document.getElementById('dm-'+field);
+  if(inp){inp.value=disp(iso);inp._iso=iso;}
+  var anchor=document.getElementById('cal-anchor-'+field);
+  if(anchor)anchor.innerHTML='';
+}
+function confirmDrop(){
+  if(!pendingDrop)return;
+  var id=pendingDrop.id,targetKey=pendingDrop.targetKey;
+  var cases=load();var idx=cases.findIndex(function(c){return c.id===id;});
+  if(idx<0){cancelDrop();return;}
+  if(targetKey==='won'){
+    var wps=cases[idx].stage;
+    cases[idx].status='won';cases[idx].lostStage='';cases[idx].lostType='';
+    var wi=document.getElementById('dm-wonDate');
+    var wonISO=wi?(wi._iso||toISO(wi.value)||isoToday()):isoToday();
+    cases[idx].wonDate=wonISO;
+    var ai=document.getElementById('dm-amount');
+    cases[idx].amount=ai?parseInt(ai.value)||0:0;
+    if(wps==='再カウ'||wps==='再々カウ')cases[idx].rekauDate=wonISO;
+    if(wps==='クロ'||wps==='再クロ')cases[idx].kuroDate=wonISO;
+  } else if(targetKey==='lost'){
+    var ps=cases[idx].stage;
+    cases[idx].lostStage=ps;cases[idx].lostType=selLostTypeVal;cases[idx].status='lost';
+    var ri=document.getElementById('dm-lostReason');if(ri)cases[idx].lostReason=ri.value;
+    var ldi=document.getElementById('dm-lostDate');
+    var lostISO=ldi&&ldi._iso?ldi._iso:(ldi&&ldi.value?toISO(ldi.value):isoToday());
+    // 失注：そのステージを実際にやった場合のみ済みにする
+    // 再カウ/再々カウで失注 → 再カウは実施した
+    if(ps==='再カウ'||ps==='再々カウ')cases[idx].rekauDate=lostISO;
+    else if(ps==='クロ'||ps==='再クロ')cases[idx].kuroDate=lostISO;
+    else if(ps==='カウ'){cases[idx].rekauDate='';cases[idx].rekauDone=false;cases[idx].kuroDate='';cases[idx].kuroDone=false;}
+    var mi=document.getElementById('dm-memo');if(mi&&mi.value)cases[idx].memo=mi.value;
+  } else {
+    // prevStageはstage変更前に取得
+    var prevStage=cases[idx].stage;
+    cases[idx].stage=targetKey;cases[idx].status='active';cases[idx].lostStage='';cases[idx].lostType='';
+    var ji=document.getElementById('dm-jissiDate');
+    var jissiISO=ji&&ji._iso?ji._iso:(ji&&ji.value?toISO(ji.value):isoToday());
+    var jissiDone=document.getElementById('dm-jissiDone');
+    var isDone=jissiDone&&jissiDone.checked;
+    var ni=document.getElementById('dm-nextDate');
+    var niISO=ni&&ni._iso?ni._iso:(ni&&ni.value?toISO(ni.value):'');
+    if(niISO){
+      // クロ/再クロへの移動はkuroNextDateに、それ以外はnextDateに保存
+      if(targetKey==='クロ'||targetKey==='言質'||targetKey==='再クロ'){
+        cases[idx].kuroNextDate=niISO;
+      } else {
+        cases[idx].nextDate=niISO;
+      }
+    }
+    if(prevStage==='再々カウ'){cases[idx].rekauDate=jissiISO;cases[idx].re2kauDone=isDone;}
+    if(prevStage==='再クロ'){cases[idx].kuroDate=jissiISO;cases[idx].rekuroDone=isDone;}
+    // 再カウ/クロに戻った場合は完了日をリセット
+    if(targetKey==='再カウ'||targetKey==='再々カウ')cases[idx].rekauDate='';
+    if(targetKey==='クロ'||targetKey==='再クロ')cases[idx].kuroDate='';
+  }
+  save(cases);cancelDrop();renderKPI();renderKanban();
+}
+function cancelDrop(){document.getElementById('drop-modal').innerHTML='';pendingDrop=null;}
+
+/* KANBAN */
+function renderKanban(){
+  var cases=load();
+  var months=getMonths();
+  var monthTabsHTML='<div class="month-tabs"><button class="month-tb" onclick="addPrevMonth()" style="color:#7a7060">← 前月追加</button>'+
+    months.map(function(m){return '<button class="month-tb'+(m===currentMonth?' active':'')+'" data-m="'+m+'" onclick="setMonth(this.dataset.m)">'+monthLabel(m)+'</button>';}).join('')+
+    '<button class="month-tb" onclick="addNextMonth()" style="color:#c9a84c;border-color:#c9a84c">翌月 →</button></div>';
+  var mIds={};monthCases().forEach(function(c){mIds[c.id]=1;});
+  var html=monthTabsHTML+'<div class="kanban">';
+  LANE_KEYS.forEach(function(key,i){
+    var allCards=key==='won'?cases.filter(function(c){return c.status==='won';}):
+      key==='lost'?cases.filter(function(c){return c.status==='lost';}):
+      cases.filter(function(c){return c.stage===key&&c.status==='active';});
+    var cards=allCards.filter(function(c){return mIds[c.id];});
+    var hs=key==='won'?'color:#2e7d52':key==='lost'?'color:#8B1A1A':'';
+    html+='<div class="lane" id="lane-'+key+'" ondragover="onDragOver(event,\''+key+'\')" ondragleave="onDragLeave(\''+key+'\')" ondrop="onDrop(event,\''+key+'\')">';
+    html+='<div class="lh"><span class="lt" style="'+hs+'">'+LANE_NAMES[i]+'</span><span class="lc">'+cards.length+'</span></div><div class="lb">';
+    if(!cards.length)html+='<div class="drop-hint">ドロップ</div>';
+    cards.forEach(function(c){
+      var cls=c.status==='won'?'won':c.status==='lost'?'lost':'rank-'+c.rank;
+      var apoBg=c.type==='トレアポ'?'background:#EEEDFE;color:#534ab7':'background:#E8F0FE;color:#1554A0';
+      var apoLbl=c.type==='トレアポ'?'トレ':'通常';
+      var lostTag=c.status==='lost'&&c.lostStage?
+        '<br><span class="lost-tag '+(c.lostType==='cxl'?'cxl':'lost')+'">'+c.lostStage+' '+(c.lostType==='cxl'?'CXL':'失注')+(c.lostReason?' / '+c.lostReason:'')+'</span>':'';
+      html+='<div class="kc '+cls+'" id="kc-'+c.id+'" draggable="true" ondragstart="onDragStart(event,'+c.id+')" ondragend="onDragEnd()">';
+      var kp=getPhoto(c.id);
+      html+='<div class="kc-top">'+(kp?'<div style="width:22px;height:22px;border-radius:50%;background-image:url('+kp+');background-size:cover;flex-shrink:0"></div>':'')+
+        '<span class="kc-name">'+c.name+'</span><span class="rk rk-'+c.rank+'">'+c.rank+'</span></div>';
+      html+='<div class="kc-info">';
+      html+='<span id="ca-'+c.id+'-date" style="position:relative;display:inline-block"><span class="cal-display" onmousedown="event.stopPropagation();openCal('+c.id+',\'date\',\''+c.date+'\',\'r\')">'+disp(c.date)+'</span></span>';
+      html+='<span style="display:inline-block;font-size:9px;padding:0 4px;border-radius:3px;margin-left:2px;'+apoBg+'">'+apoLbl+'</span>';
+      if(c.status==='won'&&c.wonDate)html+=' → '+disp(c.wonDate);
+      if(c.status==='won'&&c.amount)html+='<br><span class="won-amount">¥'+(c.amount/10000).toFixed(0)+'万</span>';
+      if(c.status==='active'&&c.nextDate)html+='<br><span class="next-date">次回 '+disp(c.nextDate)+'</span>';
+      // ステージバッジ
+      // 再カウバッジ：再カウ済 or 再カウ予定（カウ/再カウステージでnextDateあり）or 再カウ未
+      // バッジ：現在のステージに応じて最適な情報を表示
+      function mkBadge(label, date, done, doneColor, undoneColor){
+        if(!date) return '<span style="display:inline-block;font-size:9px;padding:1px 5px;border-radius:3px;background:#f0ece8;color:#ccc;margin-right:2px">'+label+'未</span>';
+        if(done) return '<span style="display:inline-block;font-size:9px;padding:1px 5px;border-radius:3px;background:'+doneColor+';color:'+undoneColor+';margin-right:2px">'+label+'済 '+disp(date)+'</span>';
+        return '<span style="display:inline-block;font-size:9px;padding:1px 5px;border-radius:3px;background:#f0ece8;color:#7a7060;margin-right:2px">'+label+'予定 '+disp(date)+'</span>';
+      }
+      // 再カウバッジ：nextDate+rekauDone
+      var rekauBadge=mkBadge('再カウ',c.nextDate,c.rekauDone,'#C2D9F7','#1554A0');
+      // クロバッジ：現在のステージで表示内容を切り替え
+      var kuroBadge;
+      if(c.stage==='再クロ'||c.stage==='言質'){
+        // 再クロ：クロ済(kuroNextDate+kuroDone)を表示
+        kuroBadge=mkBadge('クロ',c.kuroNextDate,c.kuroDone,'#FFD9A8','#8B4500');
+      } else {
+        // クロ以前：kuroNextDate+kuroDone
+        kuroBadge=mkBadge('クロ',c.kuroNextDate,c.kuroDone,'#FFD9A8','#8B4500');
+      }
+      html+='<br>'+rekauBadge+kuroBadge;
+      html+=lostTag;
+      if(c.memo)html+='<br><span style="font-size:9px;color:#888">'+c.memo+'</span>';
+      html+='</div></div>';
+    });
+    html+='</div></div>';
+  });
+  html+='</div>';
+  document.getElementById('main-area').innerHTML=html;
+  if(calState)renderCalPopup();
+}
+function onDragStart(e,id){dragId=id;e.dataTransfer.effectAllowed='move';setTimeout(function(){var el=document.getElementById('kc-'+id);if(el)el.classList.add('dragging');},0);}
+function onDragEnd(){if(dragId){var el=document.getElementById('kc-'+dragId);if(el)el.classList.remove('dragging');}document.querySelectorAll('.lane').forEach(function(l){l.classList.remove('drag-over');});dragId=null;}
+function onDragOver(e,key){e.preventDefault();document.getElementById('lane-'+key).classList.add('drag-over');}
+function onDragLeave(key){document.getElementById('lane-'+key).classList.remove('drag-over');}
+function onDrop(e,key){e.preventDefault();document.querySelectorAll('.lane').forEach(function(l){l.classList.remove('drag-over');});if(dragId===null)return;var id=dragId;dragId=null;showDropModal(id,key);}
+
+/* CLIENT */
+function renderClient(){
+  var mc=monthCases();
+  var months=getMonths();
+  var futu=mc.filter(function(c){return c.type==='通常アポ';});
+  var tore=mc.filter(function(c){return c.type==='トレアポ';});
+
+  var monthTabsHTML='<div class="month-tabs"><button class="month-tb" onclick="addPrevMonth()" style="color:#7a7060">← 前月追加</button>'+
+    months.map(function(m){return '<button class="month-tb'+(m===currentMonth?' active':'')+'" data-m="'+m+'" onclick="setMonth(this.dataset.m)">'+monthLabel(m)+'</button>';}).join('')+
+    '<button class="month-tb" onclick="addNextMonth()" style="color:#c9a84c;border-color:#c9a84c">翌月 →</button></div>';
+
+  document.getElementById('main-area').innerHTML=monthTabsHTML+
+    '<div id="client-futu"></div>'+
+    '<div id="client-tore" style="margin-top:16px"></div>';
+
+  renderClientSection('client-futu', futu, '通常アポ', '#1554A0', '#E8F0FE');
+  renderClientSection('client-tore', tore, 'トレアポ', '#534ab7', '#EEEDFE');
+  if(calState)renderCalPopup();
+}
+
+function renderClientSection(containerId, cases, label, color, bgColor){
+  var container=document.getElementById(containerId);
+  if(!container)return;
+
+  var thHTML='<div style="background:'+bgColor+';padding:8px 12px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center">'
+    +'<div style="font-size:13px;font-weight:500;color:'+color+'">'+label+'</div>'
+    +'<div style="font-size:12px;color:'+color+'">'+cases.length+'件</div>'
+    +'</div>';
+
+  var thead='<thead><tr>'
+    +'<th style="width:36px">写真</th><th style="width:72px">お客様名</th><th style="width:80px">TM/JM</th><th style="width:48px">日付</th><th style="width:30px">確度</th>'
+    +'<th style="width:60px">アポ種別</th><th style="width:56px">ステージ</th>'
+    +'<th style="width:44px">状態</th><th style="width:64px">再カウ</th><th style="width:64px">再々カウ</th><th style="width:64px">クロ</th><th style="width:64px">再クロ</th>'
+    +'<th style="width:48px">成約日</th><th style="width:68px">売上（円）</th>'
+    +'<th style="width:80px">失注種別/理由</th><th style="width:80px">メモ</th><th style="width:34px"></th>'
+    +'</tr></thead>';
+
+  var emptyRow=cases.length?'':'<tr><td colspan="14" style="padding:16px;color:#ccc;text-align:center">案件なし</td></tr>';
+
+  container.innerHTML=thHTML+'<div class="sheet-wrap" style="border-radius:0 0 8px 8px">'
+    +'<table>'+thead+'<tbody id="tbody-'+containerId+'">'+emptyRow+'</tbody></table>'
+    +'<button class="add-row-btn" data-t="'+label+'" onclick="addRowType(this.dataset.t)">＋ '+label+'の案件を追加</button>'
+    +'</div>';
+
+  var tbody=document.getElementById('tbody-'+containerId);
+  cases.forEach(function(c){
+    var tr=document.createElement('tr');
+    tr.id='cr-'+c.id;
+    // 成約行は赤、失注行はグレーアウト
+    if(c.status==='won'){tr.className='row-won';}
+    else if(c.status==='lost'){tr.className='row-lost';}
+
+    var sLabel=c.status==='won'?'成約':c.status==='lost'?(c.lostType==='cxl'?'CXL':'失注'):'進行中';
+    var sColor=c.status==='won'?'#2e7d52':c.status==='lost'?'#8B1A1A':'#534ab7';
+    var rekauDisp=c.rekauDate?(c.rekauDone?'<span style="color:#1554A0;font-size:10px">済 '+disp(c.rekauDate)+'</span>':'<span style="color:#aaa;font-size:10px">予定 '+disp(c.rekauDate)+'</span>'):(c.nextDate?'<span style="color:#aaa;font-size:10px">予定 '+disp(c.nextDate)+'</span>':'—');
+    var kuroDisp=c.kuroDate?(c.kuroDone?'<span style="color:#8B4500;font-size:10px">済 '+disp(c.kuroDate)+'</span>':'<span style="color:#aaa;font-size:10px">予定 '+disp(c.kuroDate)+'</span>'):'—';
+    var lostInfo=c.status==='lost'?'<div style="color:'+(c.lostType==='cxl'?'#534ab7':'#8B1A1A')+';font-size:10px">'+(c.lostStage||'')+' '+(c.lostType==='cxl'?'CXL':'失注')+'</div>'+(c.lostReason?'<div style="color:#7a7060;font-size:10px">'+c.lostReason+'</div>':''):'';
+
+    // Photo
+    var tdPhoto=document.createElement('td');tdPhoto.style.cssText='text-align:center;padding:2px';
+    var photo=getPhoto(c.id);
+    var photoDiv=document.createElement('div');
+    photoDiv.id='photo-ci-'+c.id;
+    photoDiv.style.cssText='width:32px;height:32px;border-radius:50%;cursor:pointer;margin:auto;border:1.5px solid #e2ddd4;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f7f6f2;'+(photo?'background-image:url('+photo+');background-size:cover;background-position:center':'');
+    if(!photo){photoDiv.innerHTML='<span style="font-size:14px;color:#ccc">👤</span>';}
+    photoDiv.onclick=(function(cid){return function(){openPhotoUpload(cid);};})(c.id);
+    tdPhoto.appendChild(photoDiv);tr.insertBefore(tdPhoto,tr.firstChild);
+
+    // Name
+    var tdName=document.createElement('td');tdName.className='name-cell rc-'+c.rank;
+    var inpName=document.createElement('input');inpName.type='text';inpName.value=c.name;
+    (function(id){
+      inpName.onblur=(function(cid){return function(){
+        ufC(cid,'name',this.value);
+        if(this.value)setTimeout(function(){showQuickPopup(cid);},50);
+      };})(id);
+      inpName.onkeydown=function(e){
+        if(e.key==='Enter'){
+          e.preventDefault();
+          ufC(id,'name',this.value);
+          var row=document.getElementById('cr-'+id);
+          if(row){
+            var sels=row.querySelectorAll('select');
+            if(sels[0]){
+              sels[0].focus();
+              var wrap=sels[0].closest('td');
+              if(wrap){wrap.style.transition='box-shadow 0.3s';wrap.style.boxShadow='0 0 0 2px #534ab7';setTimeout(function(){wrap.style.boxShadow='';},1000);}
+            }
+          }
+        }
+      };
+    })(c.id);
+    tdName.appendChild(inpName);tr.appendChild(tdName);
+
+    // TM/JM inputs
+    var tdTMJM=document.createElement('td');
+    tdTMJM.style.cssText='padding:2px 4px;white-space:nowrap';
+    if(!c.name){tdTMJM.style.animation='pulse-border 1s ease-in-out infinite';}
+    var tmVals=[0,10,20,30,40,50,60,70,80,90,100];
+    function makeSlider(field,val,color,label){
+      var wrap=document.createElement('div');
+      wrap.style.cssText='display:flex;align-items:center;gap:3px;margin-bottom:2px';
+      var lbl=document.createElement('span');
+      lbl.textContent=label;lbl.style.cssText='font-size:9px;color:'+color+';font-weight:500;width:18px';
+      var sel=document.createElement('select');
+      sel.style.cssText='font-size:10px;border:0.5px solid #e2ddd4;border-radius:3px;padding:1px;color:'+color+';width:52px';
+      tmVals.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;if(v==val)o.selected=true;sel.appendChild(o);});
+      sel.onchange=(function(cid,f){return function(){
+        var cases=load();var i=cases.findIndex(function(x){return x.id===cid;});
+        if(i>=0){cases[i][f]=parseInt(this.value);cases[i].rank=rankFromTMJM(cases[i].tm,cases[i].jm);save(cases);renderKPI();renderClient();}
+      };})(c.id,field);
+      wrap.appendChild(lbl);wrap.appendChild(sel);
+      return wrap;
+    }
+    tdTMJM.appendChild(makeSlider('tm',c.tm||0,'#2e7d52','TM'));
+    tdTMJM.appendChild(makeSlider('jm',c.jm||0,'#8B1A1A','JM'));
+    tr.appendChild(tdTMJM);
+
+    // Date
+    var tdDate=document.createElement('td');tdDate.id='ca-'+c.id+'-date';tdDate.style.position='relative';
+    var spanDate=document.createElement('span');spanDate.className='cal-display';spanDate.textContent=disp(c.date);
+    spanDate.onmousedown=function(e){e.stopPropagation();openCal(c.id,'date',c.date,'l');};
+    tdDate.appendChild(spanDate);tr.appendChild(tdDate);
+
+    // Rank - auto from TM/JM
+    var autoR=rankFromTMJM(c.tm,c.jm);
+    if(c.rank!==autoR){var _cc=load();var _ii=_cc.findIndex(function(x){return x.id===c.id;});if(_ii>=0){_cc[_ii].rank=autoR;save(_cc);}}
+    var tdRank=document.createElement('td');
+    tdRank.style.cssText='text-align:center';
+    var rSpan=document.createElement('span');
+    rSpan.className='rk rk-'+autoR;
+    rSpan.style.cssText='font-size:12px;font-weight:700;padding:2px 6px;border-radius:4px;display:inline-block';
+    rSpan.textContent=autoR;
+    tdRank.appendChild(rSpan);tr.appendChild(tdRank);
+
+    // Type
+    var tdType=document.createElement('td');
+    var selType=document.createElement('select');
+    ['通常アポ','トレアポ'].forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;if(c.type===t)o.selected=true;selType.appendChild(o);});
+    selType.onchange=function(){ufC(c.id,'type',this.value);};tdType.appendChild(selType);tr.appendChild(tdType);
+
+    // Score removed - using TM/JM rank
+
+    // Stage
+    var tdStage=document.createElement('td');
+    var selStage=document.createElement('select');if(c.status!=='active')selStage.disabled=true;
+    STAGES.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;if(c.stage===s)o.selected=true;selStage.appendChild(o);});
+    selStage.onchange=function(){ufC(c.id,'stage',this.value);};tdStage.appendChild(selStage);tr.appendChild(tdStage);
+
+    // Status
+    var tdStatus=document.createElement('td');
+    tdStatus.style.cssText='white-space:nowrap';
+    if(c.status==='active'){
+      // 失注ボタン
+      var lostBtn=document.createElement('button');
+      lostBtn.textContent='失注';
+      lostBtn.style.cssText='font-size:10px;padding:2px 6px;border:0.5px solid #c9a84c;border-radius:4px;background:#fff;color:#c9a84c;cursor:pointer;margin-left:2px';
+      lostBtn.onmousedown=(function(cid,stage){return function(e){
+        e.stopPropagation();
+        var reason=prompt('失注理由を入力（任意）:','');
+        if(reason===null)return; // キャンセル
+        var cases=load();var i=cases.findIndex(function(x){return x.id===cid;});
+        if(i>=0){
+          cases[i].status='lost';
+          cases[i].lostStage=stage;
+          cases[i].lostType='lost';
+          cases[i].lostReason=reason||'';
+          save(cases);renderKPI();renderClient();
+        }
+      };})(c.id,c.stage);
+      tdStatus.innerHTML='<span style="font-size:11px;font-weight:500;color:'+sColor+'">'+sLabel+'</span>';
+      tdStatus.appendChild(lostBtn);
+    } else {
+      tdStatus.innerHTML='<span style="font-size:11px;font-weight:500;color:'+sColor+'">'+sLabel+'</span>';
+    }
+    tr.appendChild(tdStatus);
+
+    // ステージ日付セル生成関数（日付+済チェック）
+    function makeStageCell(cid, field, doneField, dateVal, doneVal, color){
+      var td=document.createElement('td');
+      td.id='ca-'+cid+'-'+field;
+      td.style.cssText='position:relative;min-width:70px';
+      // 日付スパン
+      var spanD=document.createElement('span');
+      spanD.className='cal-display';
+      spanD.textContent=dateVal?disp(dateVal):'—';
+      spanD.style.cssText='color:'+(doneVal?color:(dateVal?'#aaa':'#ccc'))+';cursor:pointer;font-size:10px;display:inline-block';
+      spanD.onmousedown=(function(ci,f,v){return function(e){e.stopPropagation();openCal(ci,f,v,'l');};})(cid,field,dateVal||'');
+      td.appendChild(spanD);
+      if(dateVal){
+        // 済チェック
+        var chk=document.createElement('input');
+        chk.type='checkbox';chk.checked=!!doneVal;
+        chk.style.cssText='margin-left:3px;cursor:pointer;width:11px;height:11px;vertical-align:middle';
+        chk.title='済';
+        chk.onchange=(function(ci,df){return function(){
+          var cases=load();var i=cases.findIndex(function(x){return x.id===ci;});
+          if(i>=0){cases[i][df]=this.checked;save(cases);renderKPI();renderClient();}
+        };})(cid,doneField);
+        td.appendChild(chk);
+        // ×ボタン（日付クリア）
+        var btnClear=document.createElement('span');
+        btnClear.textContent='×';
+        btnClear.title='日付をクリア';
+        btnClear.style.cssText='margin-left:3px;color:#ccc;cursor:pointer;font-size:10px;vertical-align:middle';
+        btnClear.onmousedown=(function(ci,f,df){return function(e){
+          e.stopPropagation();
+          var cases=load();var i=cases.findIndex(function(x){return x.id===ci;});
+          if(i>=0){cases[i][f]='';cases[i][df]=false;save(cases);renderKPI();renderClient();}
+        };})(cid,field,doneField);
+        td.appendChild(btnClear);
+      }
+      return td;
+    }
+
+    // 再カウ列
+    tr.appendChild(makeStageCell(c.id,'nextDate','rekauDone',c.nextDate,c.rekauDone,'#1554A0'));
+    // 再々カウ列（rekauDate）
+    tr.appendChild(makeStageCell(c.id,'rekauDate','re2kauDone',c.rekauDate,c.re2kauDone,'#1554A0'));
+    // クロ列
+    tr.appendChild(makeStageCell(c.id,'kuroNextDate','kuroDone',c.kuroNextDate,c.kuroDone,'#8B4500'));
+    // 再クロ列（kuroDate）
+    tr.appendChild(makeStageCell(c.id,'kuroDate','rekuroDone',c.kuroDate,c.rekuroDone,'#8B4500'));
+
+    // Won date
+    var tdWon=document.createElement('td');tdWon.id='ca-'+c.id+'-wonDate';tdWon.style.position='relative';
+    if(c.status==='won'){
+      var spanWon=document.createElement('span');spanWon.className='cal-display';spanWon.textContent=c.wonDate?disp(c.wonDate):'—';
+      spanWon.onmousedown=function(e){e.stopPropagation();openCal(c.id,'wonDate',c.wonDate||'','l');};
+      tdWon.appendChild(spanWon);
+    } else {tdWon.innerHTML='<span style="color:#ccc;font-size:11px">—</span>';}
+    tr.appendChild(tdWon);
+
+    // Amount
+    var tdAmt=document.createElement('td');
+    var inpAmt=document.createElement('input');inpAmt.type='number';inpAmt.value=c.amount||'';inpAmt.placeholder='0';inpAmt.min=0;
+    if(c.status!=='won'){inpAmt.disabled=true;inpAmt.style.opacity='0.3';}
+    inpAmt.oninput=function(){ufC(c.id,'amount',parseInt(this.value)||0);};
+    inpAmt.onblur=function(){ufC(c.id,'amount',parseInt(this.value)||0);};
+    tdAmt.appendChild(inpAmt);tr.appendChild(tdAmt);
+
+    // Lost info
+    var tdLost=document.createElement('td');tdLost.style.fontSize='10px';tdLost.innerHTML=lostInfo;tr.appendChild(tdLost);
+
+    // Memo
+    var tdMemo=document.createElement('td');
+    var inpMemo=document.createElement('input');inpMemo.type='text';inpMemo.value=c.memo||'';inpMemo.placeholder='メモ';inpMemo.style.textAlign='left';
+    inpMemo.onchange=function(){ufC(c.id,'memo',this.value);};
+    tdMemo.appendChild(inpMemo);tr.appendChild(tdMemo);
+
+    // Delete
+    var tdDel=document.createElement('td');
+    var btnDel=document.createElement('button');btnDel.textContent='削除';
+    btnDel.style.cssText='font-size:11px;padding:2px 6px;border:0.5px solid #f09595;border-radius:4px;background:none;color:#8B1A1A;cursor:pointer';
+    (function(id){btnDel.onclick=function(){delC(id);};})(c.id);
+    tdDel.appendChild(btnDel);tr.appendChild(tdDel);
+
+    // 失注行は名前セルの背景も統一
+    if(c.status==='lost'){
+      Array.from(tr.querySelectorAll('td')).forEach(function(td){
+        td.style.background='#c8c4c0';
+      });
+    }
+    tbody.appendChild(tr);
+  });
+
+  // 4件グループ処理：区切り線とアラート
+  for(var g=0;g<Math.ceil(cases.length/4);g++){
+    var group=cases.slice(g*4,(g+1)*4);
+    // 区切り線（4件目の後）
+    if(g>0){
+      var firstRowOfGroup=document.getElementById('cr-'+group[0].id);
+      if(firstRowOfGroup){
+        var sep=document.createElement('tr');
+        sep.innerHTML='<td colspan="14" style="padding:0;height:3px;background:#534ab7"></td>';
+        tbody.insertBefore(sep,firstRowOfGroup);
+      }
+    }
+    // アラート（4件グループで成約なし）
+    if(group.length===4){
+      var hasWon=group.some(function(c){return c.status==='won';});
+      if(!hasWon){
+        var lastRow=document.getElementById('cr-'+group[group.length-1].id);
+        if(lastRow&&lastRow.nextSibling){
+          var alertRow=document.createElement('tr');
+          alertRow.innerHTML='<td colspan="14" style="background:#fff3cd;color:#856404;font-size:11px;padding:4px 12px;text-align:center">⚠️ この4件グループに成約なし</td>';
+          tbody.insertBefore(alertRow,lastRow.nextSibling);
+        }
+      }
+    }
+  }
+}
+function addRowType(type){
+  var c=load();var newId=c.length>0?Math.max.apply(null,c.map(function(x){return x.id;}))+1:1;
+  c.push({id:newId,name:'',date:currentMonth+'-01',rank:'C',type:type,score:3,stage:'カウ',status:'active',lostStage:'',lostType:'',lostReason:'',memo:'',wonDate:'',amount:0,nextDate:'',rekauDate:'',kuroDate:'',rekauDone:false,kuroDone:false,genchiDate:'',genchiDone:false,tm:0,jm:0});
+  save(c);renderKPI();renderClient();
+}
+function addRow(){
+  var c=load();var newId=c.length>0?Math.max.apply(null,c.map(function(x){return x.id;}))+1:1;
+  c.push({id:newId,name:'',date:currentMonth+'-01',rank:'C',type:'通常アポ',score:3,stage:'カウ',status:'active',lostStage:'',lostType:'',lostReason:'',memo:'',wonDate:'',amount:0,nextDate:'',rekauDate:'',kuroDate:'',rekauDone:false,kuroDone:false,genchiDate:'',genchiDone:false,tm:0,jm:0});
+  save(c);renderKPI();renderClient();
+}
+
+function ufC(id,f,v){var c=load();var i=c.findIndex(function(x){return x.id===id;});if(i<0)return;c[i][f]=v;save(c);renderKPI();if(currentTab==='client')renderClient();}
+function ufCR(id,v){
+  var c=load();var i=c.findIndex(function(x){return x.id===id;});if(i<0)return;c[i].rank=v;save(c);renderKPI();if(currentTab==='kanban')renderKanban();
+  var row=document.getElementById('cr-'+id);
+  if(row){row.querySelector('.name-cell').className='name-cell rc-'+v;var rc=row.querySelectorAll('td')[2];if(rc)rc.className='rc-'+v;}
+}
+function delC(id){
+  if(!confirm('削除しますか？'))return;
+  var row=document.getElementById('cr-'+id);if(row)row.remove();
+  save(load().filter(function(c){return c.id!==id;}));renderKPI();
+}
+
+/* SCRIPT */
+function getReminderChecks(){try{return JSON.parse(localStorage.getItem('reminder_checks')||'{}');}catch(e){return {};}}
+function toggleReminder(key){
+  var checks=getReminderChecks();
+  if(checks[key])delete checks[key];else checks[key]=true;
+  localStorage.setItem('reminder_checks',JSON.stringify(checks));
+  renderSchedule();
+}
+function renderSchedule(){
+  var cases=load();
+  var today=new Date();
+  var yr=today.getFullYear();
+  var mo=today.getMonth();
+
+  // Build schedule view toggle
+  var viewMode=window._scheduleView||'week';
+  var html='<div style="padding:12px 0">';
+  html+='<div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">';
+  html+='<button id="sch-btn-week" style="padding:5px 14px;border-radius:20px;border:none;cursor:pointer;font-size:12px;font-weight:500;background:'+(viewMode==='week'?'#534ab7':'#f0ece8')+';color:'+(viewMode==='week'?'#fff':'#7a7060')+'">週</button>';
+  html+='<button id="sch-btn-month" style="padding:5px 14px;border-radius:20px;border:none;cursor:pointer;font-size:12px;font-weight:500;background:'+(viewMode==='month'?'#534ab7':'#f0ece8')+';color:'+(viewMode==='month'?'#fff':'#7a7060')+'">月</button>';
+  html+='<span style="font-size:12px;color:#7a7060;margin-left:8px">'+(viewMode==='week'?'今週のスケジュール':yr+'年'+(mo+1)+'月のスケジュール')+'</span>';
+  html+='</div>';
+
+  // Build day → appointments map。各予定に「リマインド」「対策」の2つのチェックボックスを付ける
+  var apptMap={};
+  var reminderChecks=getReminderChecks();
+  function mkItem(c,field,target,label,color,bg){
+    var rKey=c.id+'_'+field+'_'+target;
+    var pKey=rKey+'_prep';
+    return {name:c.name,type:label,stage:c.stage,status:c.status,rank:c.rank,color:color,bg:bg,
+      remindKey:rKey,remindDone:!!reminderChecks[rKey],
+      prepKey:pKey,prepDone:!!reminderChecks[pKey]};
+  }
+  cases.forEach(function(c){
+    if(c.date)apptMap[c.date]=(apptMap[c.date]||[]).concat([mkItem(c,'apo',c.date,'アポ','#534ab7','#EEEDFE')]);
+    if(c.nextDate&&!c.rekauDone&&c.status==='active')apptMap[c.nextDate]=(apptMap[c.nextDate]||[]).concat([mkItem(c,'re',c.nextDate,'再カウ','#1554A0','#E8F0FE')]);
+    if(c.kuroNextDate&&!c.kuroDone&&c.status==='active')apptMap[c.kuroNextDate]=(apptMap[c.kuroNextDate]||[]).concat([mkItem(c,'ku',c.kuroNextDate,'クロ','#8B4500','#FFF3E0')]);
+  });
+  // カード1件分のHTML：通常の種別色のまま、「リマインド」「対策」2つのチェックボックスを付ける
+  function apptCardHTML(a){
+    var rk=a.rank||'C';
+    var out='<div style="margin-bottom:4px;padding:4px 6px;border-radius:6px;background:'+a.bg+';border-left:3px solid '+a.color+'">';
+    out+='<div style="font-size:10px;font-weight:500;color:'+a.color+'">'+a.type+' <span style="font-size:9px;background:'+(rk==='A'?'#C6EFE2':rk==='B'?'#FFF2CC':'#E0E0FF')+';padding:0 4px;border-radius:3px">'+rk+'</span></div>';
+    out+='<div style="font-size:11px;color:#1a1a2e;font-weight:500;margin:2px 0 4px">'+a.name+'</div>';
+    out+='<div style="display:flex;gap:10px">';
+    out+='<label style="display:flex;align-items:center;gap:3px;font-size:9px;color:#7a7060;cursor:pointer"><input type="checkbox" '+(a.remindDone?'checked':'')+' onclick="toggleReminder(\''+a.remindKey+'\')" style="cursor:pointer;margin:0">リマインド</label>';
+    out+='<label style="display:flex;align-items:center;gap:3px;font-size:9px;color:#7a7060;cursor:pointer"><input type="checkbox" '+(a.prepDone?'checked':'')+' onclick="toggleReminder(\''+a.prepKey+'\')" style="cursor:pointer;margin:0">対策</label>';
+    out+='</div>';
+    out+='</div>';
+    return out;
+  }
+
+  var dayNames=['日','月','火','水','木','金','土'];
+
+  if(viewMode==='week'){
+    // Week view: show 7 days from Monday of this week
+    var startOfWeek=new Date(today); // 今日起点
+    html+='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;position:relative">';
+    for(var d=0;d<7;d++){
+      var day=new Date(startOfWeek);
+      day.setDate(startOfWeek.getDate()+d);
+      var iso=day.getFullYear()+'-'+(day.getMonth()+1).toString().padStart(2,'0')+'-'+day.getDate().toString().padStart(2,'0');
+      var isToday=iso===today.getFullYear()+'-'+(today.getMonth()+1).toString().padStart(2,'0')+'-'+today.getDate().toString().padStart(2,'0');
+      var appts=apptMap[iso]||[];
+      var allDone=appts.length>0&&appts.every(function(a){return a.remindDone&&a.prepDone;});
+      var boxBg=allDone?'#FDEDED':(isToday?'#f0eeff':'#f7f6f2');
+      var boxBorder=allDone?'2px solid #c0392b':(isToday?'2px solid #534ab7':'1px solid #e2ddd4');
+      var lineStyle=d===2?'border-right:3px dashed #c9a84c;padding-right:6px;':'';
+      html+='<div style="'+lineStyle+'">';
+      html+='<div style="border-radius:10px;background:'+boxBg+';border:'+boxBorder+';padding:8px;min-height:120px">';
+      html+='<div style="font-size:11px;font-weight:600;color:'+(allDone?'#c0392b':isToday?'#534ab7':'#7a7060')+';margin-bottom:6px">'+(d===0?'月':d===1?'火':d===2?'水':d===3?'木':d===4?'金':d===5?'土':'日')+' '+day.getDate()+'日'+(isToday?' <span style="font-size:9px;background:#534ab7;color:#fff;padding:1px 5px;border-radius:3px">今日</span>':'')+(allDone?' <span style="font-size:9px;background:#c0392b;color:#fff;padding:1px 5px;border-radius:3px">対応済</span>':'')+'</div>';
+      appts.forEach(function(a){html+=apptCardHTML(a);});
+      if(appts.length===0)html+='<div style="font-size:10px;color:#ccc;text-align:center;margin-top:20px">予定なし</div>';
+      html+='</div>';
+      if(d===2)html+='<div style="font-size:9px;color:#a3591a;text-align:center;margin-top:3px">←ここまでに対策・リマインド</div>';
+      html+='</div>';
+    }
+    html+='</div>';
+  } else {
+    // Month view
+    var firstDay=new Date(yr,mo,1);
+    var lastDay=new Date(yr,mo+1,0).getDate();
+    var startDow=firstDay.getDay();
+    var offset=startDow===0?6:startDow-1;
+    html+='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px">';
+    dayNames.forEach(function(n){html+='<div style="text-align:center;font-size:10px;font-weight:600;color:#7a7060;padding:4px">'+(n==='日'?'<span style="color:#c0392b">'  +n+'</span>':n==='土'?'<span style="color:#1554A0">'+n+'</span>':n)+'</div>';});
+    html+='</div>';
+    html+='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">';
+    for(var i=0;i<offset;i++)html+='<div></div>';
+    for(var dd=1;dd<=lastDay;dd++){
+      var iso2=yr+'-'+(mo+1).toString().padStart(2,'0')+'-'+dd.toString().padStart(2,'0');
+      var isToday2=iso2===today.getFullYear()+'-'+(today.getMonth()+1).toString().padStart(2,'0')+'-'+today.getDate().toString().padStart(2,'0');
+      var appts2=apptMap[iso2]||[];
+      var allDone2=appts2.length>0&&appts2.every(function(a){return a.remindDone&&a.prepDone;});
+      html+='<div style="border-radius:8px;background:'+(allDone2?'#FDEDED':isToday2?'#f0eeff':'#f7f6f2')+';border:'+(allDone2?'2px solid #c0392b':isToday2?'2px solid #534ab7':'1px solid #e2ddd4')+';padding:4px;min-height:60px">';
+      html+='<div style="font-size:10px;font-weight:600;color:'+(allDone2?'#c0392b':isToday2?'#534ab7':'#1a1a2e')+';margin-bottom:2px">'+dd+'</div>';
+      appts2.slice(0,3).forEach(function(a){
+        html+='<div style="font-size:9px;padding:2px 4px;border-radius:4px;background:'+a.bg+';margin-bottom:2px" title="'+a.type+': '+a.name+'">'+
+          '<div style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:'+a.color+'">'+a.name+'</div>'+
+          '<div style="display:flex;gap:4px;margin-top:1px">'+
+          '<label style="display:flex;align-items:center;gap:1px;color:#7a7060" title="リマインド"><input type="checkbox" '+(a.remindDone?'checked':'')+' onclick="event.stopPropagation();toggleReminder(\''+a.remindKey+'\')" style="width:8px;height:8px;margin:0;cursor:pointer">リ</label>'+
+          '<label style="display:flex;align-items:center;gap:1px;color:#7a7060" title="対策"><input type="checkbox" '+(a.prepDone?'checked':'')+' onclick="event.stopPropagation();toggleReminder(\''+a.prepKey+'\')" style="width:8px;height:8px;margin:0;cursor:pointer">対</label>'+
+          '</div></div>';
+      });
+      if(appts2.length>3)html+='<div style="font-size:9px;color:#7a7060">+'+(appts2.length-3)+'件</div>';
+      html+='</div>';
+    }
+    html+='</div>';
+  }
+  html+='</div>';
+  document.getElementById('main-area').innerHTML=html;
+  var bw=document.getElementById('sch-btn-week');
+  var bm=document.getElementById('sch-btn-month');
+  if(bw)bw.onclick=function(){window._scheduleView='week';renderSchedule();};
+  if(bm)bm.onclick=function(){window._scheduleView='month';renderSchedule();};
+}
+function togglePhase(id){
+  var el=document.getElementById(id+'_body');
+  if(el)el.style.display=el.style.display==='none'?'block':'none';
+}
+
+function toggleStep(id){
+  var el=document.getElementById(id);
+  if(el)el.style.display=el.style.display==='none'?'block':'none';
+}
+
+function toggleCheck(id,checked){
+  try{var checks=JSON.parse(localStorage.getItem('script_checks')||'{}');}catch(e){var checks={};}
+  if(checked)checks[id]=true;else delete checks[id];
+  localStorage.setItem('script_checks',JSON.stringify(checks));
+  renderScript();
+}
+
+function clearScriptChecks(){
+  localStorage.removeItem('script_checks');
+  renderScript();
+}
+
+/* DASHBOARD */
+function renderWeekly(){
+  var cases=load();
+  var allMc=monthCases();
+  var mc=allMc.filter(function(c){return c.type==='通常アポ';}); // 通常アポのみ（売上除く）
+  var allNormal=cases.filter(function(c){return c.type==='通常アポ';}); // 再カウ集計用：元のアポ日の月で絞らない（月をまたぐケースに対応）
+  var months=getMonths();
+  var goal=loadGoal();
+  var yr=parseInt(currentMonth.split('-')[0]);
+  var mo=parseInt(currentMonth.split('-')[1])-1;
+  var lastDay=new Date(yr,mo+1,0).getDate();
+  var allWon=cases.filter(function(c){return c.status==='won';});
+
+  // 月間目標（月ごとに保存）
+  function getMGoal(k){return parseInt(localStorage.getItem(k+'_'+currentMonth)||localStorage.getItem(k)||'0')||0;}
+  var mCau=getMGoal('mg_cau');
+  var mRe=getMGoal('mg_re');
+  var mKu=getMGoal('mg_ku');
+  var mWon=getMGoal('mg_won');
+  var mRev=goal;
+
+  // 週を生成
+  var weeks=[];
+  var d=1;
+  while(d<=lastDay){
+    var sd=new Date(yr,mo,d);
+    var dow=sd.getDay();
+    var toSat=dow===0?6:6-dow+1;
+    var ed=Math.min(d+toSat,lastDay);
+    weeks.push({start:d,end:ed,num:weeks.length+1});
+    d=ed+1;
+  }
+  var wCnt=weeks.length;
+  // 日数按分で週目標を計算（最大余剰法で合計一致）
+  function allocate(monthly, weeks, totalDays){
+    if(!monthly||!weeks.length)return weeks.map(function(){return 0;});
+    var exact=weeks.map(function(wk){return monthly*(wk.end-wk.start+1)/totalDays;});
+    var floored=exact.map(function(v){return Math.floor(v);});
+    var remainder=monthly-floored.reduce(function(a,b){return a+b;},0);
+    // 余りを小数部が大きい週から配分
+    var indices=exact.map(function(v,i){return i;});
+    indices.sort(function(a,b){return (exact[b]-floored[b])-(exact[a]-floored[a]);});
+    for(var i=0;i<remainder;i++) floored[indices[i]]++;
+    return floored;
+  }
+  var wkTargets={cau:allocate(mCau,weeks,lastDay),re:allocate(mRe,weeks,lastDay),ku:allocate(mKu,weeks,lastDay),won:allocate(mWon,weeks,lastDay),rev:allocate(mRev,weeks,lastDay)};
+  var wCau=0,wRe=0,wKu=0,wWon=0,wRev=0;
+
+  var today=new Date();
+
+  // 月間目標入力フォーム
+  function goalInput(sk,label,val){
+    return '<div style="display:flex;flex-direction:column;align-items:center;gap:4px">'+
+      '<div style="font-size:10px;color:#7a7060">'+label+'</div>'+
+      '<div style="display:flex;align-items:center;gap:3px">'+
+      '<input type="number" value="'+(val||'')+'" min="0" placeholder="0" data-sk="'+sk+'"'+
+      ' oninput="localStorage.setItem(this.dataset.sk+\'_\'+currentMonth,this.value);renderWeekly()"'+
+      ' style="width:70px;padding:5px;font-size:13px;border:0.5px solid #e2ddd4;border-radius:5px;text-align:center;color:#1a1a2e">'+
+      '<span style="font-size:11px;color:#7a7060">件</span>'+
+      '</div>'+
+      '<div style="font-size:10px;color:#c9a84c">週'+(val>0?Math.ceil(val/wCnt):'-')+'件</div>'+
+      '</div>';
+  }
+
+  var formHTML='<div style="background:#fff;border:0.5px solid #e2ddd4;border-radius:8px;padding:12px;margin-bottom:10px">'+
+    '<div style="font-size:10px;color:#7a7060;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px">月間目標（件数）</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">'+
+    goalInput('mg_cau','カウ数',mCau)+
+    goalInput('mg_re','再カウ数',mRe)+
+    goalInput('mg_ku','クロ数',mKu)+
+    goalInput('mg_won','契約数',mWon)+
+    '<div style="display:flex;flex-direction:column;align-items:center;gap:4px">'+
+    '<div style="font-size:10px;color:#7a7060">売上</div>'+
+    '<div style="font-size:13px;font-weight:500;color:#1a1a2e">'+(mRev>0?'¥'+(mRev/10000).toFixed(0)+'万':'未設定')+'</div>'+
+    '<div style="font-size:10px;color:#c9a84c">週'+(mRev>0?'¥'+(wRev/10000).toFixed(0)+'万':'-')+'</div>'+
+    '</div>'+
+    '</div></div>';
+
+  // スプシ形式テーブル: 縦=週、横=指標（目標・実績・達成率）
+  function achPct(actual,target){
+    if(!target||target===0)return null;
+    return Math.round(actual/target*100);
+  }
+  function achColor(pct){
+    if(pct===null)return '#ccc';
+    return pct>=100?'#2e7d52':pct>=70?'#c9a84c':'#a32d2d';
+  }
+  function achColorDark(pct){
+    if(pct===null)return 'rgba(255,255,255,0.4)';
+    return pct>=100?'#7be8a8':pct>=70?'#f0d080':'#f08080';
+  }
+
+  var t='<div class="sheet-wrap"><table style="table-layout:auto;min-width:100%"><thead>';
+  // ヘッダー行1: 指標グループ
+  t+='<tr style="background:#1a1a2e">';
+  t+='<th style="color:rgba(255,255,255,0.5)">MS</th>';
+  t+='<th style="color:rgba(255,255,255,0.5)">期間</th>';
+  t+='<th colspan="3" style="color:#c9a84c;border-left:1px solid rgba(255,255,255,0.1)">カウ数</th>';
+  t+='<th colspan="3" style="color:#c9a84c;border-left:1px solid rgba(255,255,255,0.1)">再カウ数</th>';
+  t+='<th colspan="3" style="color:#c9a84c;border-left:1px solid rgba(255,255,255,0.1)">クロ数</th>';
+  t+='<th colspan="3" style="color:#c9a84c;border-left:1px solid rgba(255,255,255,0.1)">契約数</th>';
+  t+='<th colspan="3" style="color:#c9a84c;border-left:1px solid rgba(255,255,255,0.1)">売上</th>';
+  t+='</tr>';
+  // ヘッダー行2: 目標・実績・達成率
+  t+='<tr>';
+  t+='<th></th><th></th>';
+  ['カウ数','再カウ数','クロ数'].forEach(function(){
+    t+='<th style="font-size:10px;border-left:1px solid #e2ddd4">目標</th>';
+    t+='<th style="font-size:10px">実績</th>';
+    t+='<th style="font-size:10px">達成率</th>';
+  });
+
+  t+='<th style="font-size:10px;border-left:1px solid #e2ddd4">目標</th>';
+  t+='<th style="font-size:10px">実績</th>';
+  t+='<th style="font-size:10px">達成率</th>';
+  t+='<th style="font-size:10px;border-left:1px solid #e2ddd4;color:#c9a84c">目標</th>';
+  t+='<th style="font-size:10px;color:#c9a84c">実績</th>';
+  t+='<th style="font-size:10px;color:#c9a84c">達成率</th>';
+  t+='</tr></thead><tbody>';
+
+  // 目標値行
+  t+='<tr style="background:#f7f6f2">';
+  t+='<td colspan="2" style="color:#7a7060;font-size:10px;font-weight:500;padding-left:8px">週次目標</td>';
+  function tgtCell(val){ return '<td style="color:#c9a84c;font-weight:500;border-left:1px solid #e2ddd4">'+(val||'-')+'</td><td style="color:#ccc">-</td><td style="color:#ccc">-</td>';}
+  t+=tgtCell(wCau);t+=tgtCell(wRe);t+=tgtCell(wKu);t+=tgtCell(wWon);
+  t+='<td style="color:#c9a84c;font-weight:500;border-left:1px solid #e2ddd4">'+(wRev>0?'¥'+(wRev/10000).toFixed(0)+'万':'-')+'</td>';
+  t+='<td style="color:#ccc">-</td>';
+  t+='<td style="color:#ccc">-</td>';
+  t+='</tr>';
+
+  var totals={cau:0,re:0,ku:0,won:0,rev:0};
+  var behindW={cau:0,re:0,ku:0,won:0,rev:0}; // 週をまたいだビハインド繰り越し（全指標対象）
+
+  weeks.forEach(function(wk){
+    var wc=mc.filter(function(c){var day=parseInt((c.date||'').split('-')[2]||0);return day>=wk.start&&day<=wk.end;});
+    // 日数按分目標（最大余剰法）＋前週までの未達分を上乗せ
+    var wi2=weeks.indexOf(wk);
+    var baseCau=wkTargets.cau[wi2],baseRe=wkTargets.re[wi2],baseKu=wkTargets.ku[wi2],baseWon=wkTargets.won[wi2],baseRev=wkTargets.rev[wi2];
+    var inCau=behindW.cau,inRe=behindW.re,inKu=behindW.ku,inWon=behindW.won,inRev=behindW.rev;
+    wCau=baseCau+inCau;
+    wRe=baseRe+inRe;
+    wKu=baseKu+inKu;
+    wWon=baseWon+inWon;
+    wRev=baseRev+inRev;
+
+    var cau=wc.length;
+    // 実施済みフラグがtrueの案件をcases全体から（月をまたぐ場合も含む）
+    var re=allNormal.filter(function(c){
+      if(!c.nextDate||!c.rekauDone)return false;
+      if(getMonth(c.nextDate)!==currentMonth)return false;
+      var d=parseInt(c.nextDate.split('-')[2]||0);
+      return d>=wk.start&&d<=wk.end;
+    }).length;
+    var ku=cases.filter(function(c){
+      if(!c.kuroNextDate||!c.kuroDone)return false;
+      if(getMonth(c.kuroNextDate)!==currentMonth)return false;
+      var d=parseInt(c.kuroNextDate.split('-')[2]||0);
+      return d>=wk.start&&d<=wk.end;
+    }).length;
+
+    // 契約数：wonDateがこの週に入る案件（アポ日ではなく成約日ベース）
+    var wonC=cases.filter(function(c){
+      if(c.status!=='won'||!c.wonDate)return false;
+      if(getMonth(c.wonDate)!==currentMonth)return false;
+      var d=parseInt(c.wonDate.split('-')[2]||0);
+      return d>=wk.start&&d<=wk.end;
+    }).length;
+    var rev=allWon.filter(function(c){
+      if(!c.wonDate||getMonth(c.wonDate)!==currentMonth)return false;
+      var day=parseInt(c.wonDate.split('-')[2]||0);
+      return day>=wk.start&&day<=wk.end;
+    }).reduce(function(s,c){return s+(c.amount||0);},0);
+    totals.cau+=cau;totals.re+=re;totals.ku+=ku;totals.won+=wonC;totals.rev+=rev;
+
+    // 来週へ持ち越すビハインドを更新（今週の目標に対して足りなかった分）
+    behindW.cau=Math.max(0,wCau-cau);
+    behindW.re=Math.max(0,wRe-re);
+    behindW.ku=Math.max(0,wKu-ku);
+    behindW.won=Math.max(0,wWon-wonC);
+    behindW.rev=Math.max(0,wRev-rev);
+
+    var isCur=today.getFullYear()===yr&&today.getMonth()===mo&&today.getDate()>=wk.start&&today.getDate()<=wk.end;
+
+    function dataCell(actual,effTarget,baseT,inBehind){
+      var pct=achPct(actual,effTarget);
+      var col=achColor(pct);
+      var label=inBehind>0?baseT+'+'+inBehind:(effTarget||'-');
+      return '<td style="border-left:1px solid #e2ddd4;color:#7a7060">'+label+'</td>'+
+        '<td style="color:'+col+';font-weight:500">'+actual+'</td>'+
+        '<td style="color:'+col+'">'+(pct!==null?pct+'%':'-')+'</td>';
+    }
+
+    t+='<tr style="'+(isCur?'background:#fffef0;font-weight:500':'')+'">';
+    t+='<td style="font-weight:500">第'+wk.num+'週</td>';
+    t+='<td style="font-size:10px;color:#7a7060">'+wk.start+'〜'+wk.end+'日</td>';
+    t+=dataCell(cau,wCau,baseCau,inCau);
+    t+=dataCell(re,wRe,baseRe,inRe);
+    t+=dataCell(ku,wKu,baseKu,inKu);
+
+    t+=dataCell(wonC,wWon,baseWon,inWon);
+    var revPct=achPct(rev,wRev);
+    var revCol=achColor(revPct);
+    var revLabel=inRev>0?'¥'+(baseRev/10000).toFixed(0)+'万+¥'+(inRev/10000).toFixed(0)+'万':(wRev>0?'¥'+(wRev/10000).toFixed(0)+'万':'-');
+    t+='<td style="border-left:1px solid #e2ddd4;color:#7a7060">'+revLabel+'</td>';
+    t+='<td style="color:'+revCol+';font-weight:500">'+(rev>0?'¥'+(rev/10000).toFixed(0)+'万':'-')+'</td>';
+    t+='<td style="color:'+revCol+'">'+(revPct!==null?revPct+'%':'-')+'</td>';
+    t+='</tr>';
+  });
+
+  // 合計行
+  function totalCell(actual,monthTarget){
+    var pct=achPct(actual,monthTarget);
+    var col=achColorDark(pct);
+    return '<td style="border-left:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5)">'+(monthTarget||'-')+'</td>'+
+      '<td style="color:'+col+';font-weight:500">'+actual+'</td>'+
+      '<td style="color:'+col+'">'+(pct!==null?pct+'%':'-')+'</td>';
+  }
+  var tRevPct=achPct(totals.rev,mRev);
+  var tRevCol=achColorDark(tRevPct);
+
+  t+='<tr style="background:#16213e">';
+  t+='<td colspan="2" style="color:rgba(255,255,255,0.8);font-weight:500;padding-left:8px">合計</td>';
+  t+=totalCell(totals.cau,mCau);
+  t+=totalCell(totals.re,mRe);
+  t+=totalCell(totals.ku,mKu);
+  t+=totalCell(totals.won,mWon);
+  t+='<td style="border-left:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5)">'+(mRev>0?'¥'+(mRev/10000).toFixed(0)+'万':'-')+'</td>';
+  t+='<td style="color:'+tRevCol+';font-weight:500">'+(totals.rev>0?'¥'+(totals.rev/10000).toFixed(0)+'万':'-')+'</td>';
+  t+='<td style="color:'+tRevCol+'">'+(tRevPct!==null?tRevPct+'%':'-')+'</td>';
+  t+='</tr>';
+  t+='</tbody></table></div>';
+
+
+  // 予定件数・残り目標テーブル（最適化版）
+  var todayISO2=isoToday();
+  var allCases2=load();
+
+  // 一度だけフィルター
+  var rekauYoteiAll=[];var kuroYoteiAll=[];
+  for(var ci=0;ci<allCases2.length;ci++){
+    var cc=allCases2[ci];
+    if(cc.status==='active'&&cc.type==='通常アポ'){
+      // 当月かつ今日以降のみ
+      if(cc.nextDate&&cc.nextDate>=todayISO2&&getMonth(cc.nextDate)===currentMonth&&!cc.rekauDone) rekauYoteiAll.push(cc);
+      if(cc.kuroNextDate&&cc.kuroNextDate>=todayISO2&&getMonth(cc.kuroNextDate)===currentMonth&&!cc.kuroDone) kuroYoteiAll.push(cc);
+    }
+  }
+
+  var ft='<div style="margin-top:10px"><div style="font-size:10px;color:#7a7060;font-weight:500;margin-bottom:8px">予定・繰越込み目標</div>';
+  ft+='<div class="sheet-wrap"><table style="table-layout:auto;min-width:100%"><thead>';
+  ft+='<tr style="background:#1a1a2e">';
+  ft+='<th style="color:rgba(255,255,255,0.5)">週</th><th style="color:rgba(255,255,255,0.5)">期間</th>';
+  ft+='<th colspan="4" style="color:#C2D9F7;border-left:1px solid rgba(255,255,255,0.1)">再カウ</th>';
+  ft+='<th colspan="4" style="color:#FFD9A8;border-left:1px solid rgba(255,255,255,0.1)">クロ</th>';
+  ft+='</tr><tr><th></th><th></th>';
+  ft+='<th style="font-size:10px;border-left:1px solid #e2ddd4">週目標</th>';
+  ft+='<th style="font-size:10px">実績</th>';
+  ft+='<th style="font-size:10px">予定</th>';
+  ft+='<th style="font-size:10px">残り</th>';
+  ft+='<th style="font-size:10px;border-left:1px solid #e2ddd4">週目標</th>';
+  ft+='<th style="font-size:10px">実績</th>';
+  ft+='<th style="font-size:10px">予定</th>';
+  ft+='<th style="font-size:10px">残り</th>';
+  ft+='</tr></thead><tbody>';
+
+  var ftRe=0,ftKu=0,ftWon=0,ftReActual=0,ftReYotei=0,ftKuActual=0,ftKuYotei=0;
+  var baseWkRe=Math.ceil(mRe/weeks.length),baseWkKu=Math.ceil(mKu/weeks.length);
+  var carryRe=0,carryKu=0; // 繰越ビハインド
+  var baseWkRe=0,baseWkKu=0; // 各週で更新
+
+  for(var wi=0;wi<weeks.length;wi++){
+    var wk2=weeks[wi];
+    var reC=0,kuC=0,wonC2=0;
+    for(var ri=0;ri<rekauYoteiAll.length;ri++){
+      var d2=parseInt((rekauYoteiAll[ri].nextDate||'').split('-')[2]||0);
+      if(d2>=wk2.start&&d2<=wk2.end)reC++;
+    }
+    for(var ki=0;ki<kuroYoteiAll.length;ki++){
+      var d3=parseInt((kuroYoteiAll[ki].kuroNextDate||'').split('-')[2]||0);
+      if(d3>=wk2.start&&d3<=wk2.end){kuC++;if(kuroYoteiAll[ki].rank==='A'||kuroYoteiAll[ki].rank==='B')wonC2++;}
+    }
+    // 実績件数（通常アポのみ）
+    var reActual=0,kuActual=0;
+    for(var ai=0;ai<allCases2.length;ai++){
+      var ac=allCases2[ai];
+      if(ac.type!=='通常アポ')continue;
+      if(ac.nextDate&&ac.rekauDone&&getMonth(ac.nextDate)===currentMonth){
+        var da=parseInt(ac.nextDate.split('-')[2]||0);
+        if(da>=wk2.start&&da<=wk2.end)reActual++;
+      }
+      if(ac.kuroNextDate&&ac.kuroDone&&getMonth(ac.kuroNextDate)===currentMonth){
+        var db=parseInt(ac.kuroNextDate.split('-')[2]||0);
+        if(db>=wk2.start&&db<=wk2.end)kuActual++;
+      }
+    }
+    ftRe+=reC;ftKu+=kuC;ftWon+=wonC2;
+    ftReActual+=reActual;ftReYotei+=reC;ftKuActual+=kuActual;ftKuYotei+=kuC;
+    // 日数按分+繰越込み週目標（最大余剰法）
+    baseWkRe=wkTargets.re[wi];
+    baseWkKu=wkTargets.ku[wi];
+    var thisWkRe=baseWkRe+carryRe;
+    var thisWkKu=baseWkKu+carryKu;
+    var isCur2=today.getFullYear()===yr&&today.getMonth()===mo&&today.getDate()>=wk2.start&&today.getDate()<=wk2.end;
+    var isPast=today.getFullYear()>yr||(today.getFullYear()===yr&&today.getMonth()>mo)||(today.getFullYear()===yr&&today.getMonth()===mo&&today.getDate()>wk2.end);
+    var reLeft=Math.max(0,thisWkRe-reActual-reC);
+    var kuLeft=Math.max(0,thisWkKu-kuActual-kuC);
+    if(isPast){carryRe=Math.max(0,thisWkRe-reActual);carryKu=Math.max(0,thisWkKu-kuActual);}
+    var reColor=reLeft<=0?'#2e7d52':(reLeft<=2?'#c9a84c':'#8B1A1A');
+    var kuColor=kuLeft<=0?'#2e7d52':(kuLeft<=1?'#c9a84c':'#8B1A1A');
+    ft+='<tr style="'+(isCur2?'background:#fffef0;font-weight:500':(isPast?'opacity:0.65':''))+'">';
+    ft+='<td style="font-weight:500">第'+wk2.num+'週</td>';
+    ft+='<td style="font-size:10px;color:#7a7060">'+wk2.start+'〜'+wk2.end+'日</td>';
+    ft+='<td style="border-left:1px solid #e2ddd4;font-weight:500">'+(isCur2&&carryRe>0?baseWkRe+'+'+carryRe:thisWkRe)+'</td>';
+    ft+='<td style="color:#534ab7;font-weight:500">'+(reActual>0?reActual:'-')+'</td>';
+    ft+='<td style="color:#1554A0">'+(reC>0?reC:'-')+'</td>';
+    ft+='<td style="font-weight:500;color:'+reColor+'">'+(isCur2?(reLeft<=0?'✓':'あと'+reLeft):'-')+'</td>';
+    ft+='<td style="border-left:1px solid #e2ddd4;font-weight:500">'+(isCur2&&carryKu>0?baseWkKu+'+'+carryKu:thisWkKu)+'</td>';
+    ft+='<td style="color:#534ab7;font-weight:500">'+(kuActual>0?kuActual:'-')+'</td>';
+    ft+='<td style="color:#8B4500">'+(kuC>0?kuC:'-')+'</td>';
+    ft+='<td style="font-weight:500;color:'+kuColor+'">'+(isCur2?(kuLeft<=0?'✓':'あと'+kuLeft):'-')+'</td>';
+    ft+='</tr>';
+  }
+
+  var ftReLeft=Math.max(0,mRe-ftReActual-ftReYotei);
+  var ftKuLeft=Math.max(0,mKu-ftKuActual-ftKuYotei);
+  ft+='<tr style="background:#16213e">';
+  ft+='<td colspan="2" style="color:rgba(255,255,255,0.8);font-weight:500;padding-left:8px">月間合計</td>';
+  ft+='<td style="border-left:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);font-weight:500">'+mRe+'</td>';
+  ft+='<td style="color:#C2D9F7;font-weight:500">'+ftReActual+'</td>';
+  ft+='<td style="color:#C2D9F7">'+ftReYotei+'</td>';
+  ft+='<td style="color:'+(ftReLeft>0?'#f08080':'#7be8a8')+';font-weight:500">'+(ftReLeft>0?'あと'+ftReLeft:'✓')+'</td>';
+  ft+='<td style="border-left:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);font-weight:500">'+mKu+'</td>';
+  ft+='<td style="color:#FFD9A8;font-weight:500">'+ftKuActual+'</td>';
+  ft+='<td style="color:#FFD9A8">'+ftKuYotei+'</td>';
+  ft+='<td style="color:'+(ftKuLeft>0?'#f08080':'#7be8a8')+';font-weight:500">'+(ftKuLeft>0?'あと'+ftKuLeft:'✓')+'</td>';
+  ft+='</tr></tbody></table></div></div>';
+
+  // 率の達成表
+  var tgtRekau=parseInt(localStorage.getItem('sim_rekau')||'70');
+  var tgtKuro=parseInt(localStorage.getItem('sim_kuro')||'50');
+  var tgtClose=parseInt(localStorage.getItem('sim_close')||'70');
+
+  var rt='<div style="margin-top:10px"><div style="font-size:10px;color:#7a7060;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">率の達成表（目標値はシミュレーターで設定）</div>';
+  rt+='<div class="sheet-wrap"><table style="table-layout:auto;min-width:100%"><thead>';
+  rt+='<tr style="background:#1a1a2e">';
+  rt+='<th style="color:rgba(255,255,255,0.5)">週</th>';
+  rt+='<th style="color:rgba(255,255,255,0.5)">期間</th>';
+  rt+='<th colspan="2" style="color:#c9a84c;border-left:1px solid rgba(255,255,255,0.1)">再カウブリッジ率</th>';
+  rt+='<th colspan="2" style="color:#c9a84c;border-left:1px solid rgba(255,255,255,0.1)">クロブリッジ率</th>';
+  rt+='<th colspan="2" style="color:#c9a84c;border-left:1px solid rgba(255,255,255,0.1)">クロ成約率</th>';
+  rt+='</tr>';
+  rt+='<tr>';
+  rt+='<th></th><th></th>';
+  rt+='<th style="font-size:10px;border-left:1px solid #e2ddd4">目標 '+tgtRekau+'%</th><th style="font-size:10px">実績</th>';
+  rt+='<th style="font-size:10px;border-left:1px solid #e2ddd4">目標 '+tgtKuro+'%</th><th style="font-size:10px">実績</th>';
+  rt+='<th style="font-size:10px;border-left:1px solid #e2ddd4">目標 '+tgtClose+'%</th><th style="font-size:10px">実績</th>';
+  rt+='</tr></thead><tbody>';
+
+  var rTotals={cau:0,re:0,ku:0,won:0};
+  weeks.forEach(function(wk){
+    var wc=mc.filter(function(c){var day=parseInt((c.date||'').split('-')[2]||0);return day>=wk.start&&day<=wk.end;});
+    var cau=wc.length;
+    var re=allNormal.filter(function(c){
+      if(!c.nextDate||!c.rekauDone)return false;
+      if(getMonth(c.nextDate)!==currentMonth)return false;
+      var d=parseInt(c.nextDate.split('-')[2]||0);return d>=wk.start&&d<=wk.end;
+    }).length;
+    var ku=cases.filter(function(c){
+      if(!c.kuroNextDate||!c.kuroDone)return false;
+      if(getMonth(c.kuroNextDate)!==currentMonth)return false;
+      var d=parseInt(c.kuroNextDate.split('-')[2]||0);return d>=wk.start&&d<=wk.end;
+    }).length;
+
+    // 契約数：wonDateがこの週に入る案件（アポ日ではなく成約日ベース）
+    var wonC=cases.filter(function(c){
+      if(c.status!=='won'||!c.wonDate)return false;
+      if(getMonth(c.wonDate)!==currentMonth)return false;
+      var d=parseInt(c.wonDate.split('-')[2]||0);
+      return d>=wk.start&&d<=wk.end;
+    }).length;
+    rTotals.cau+=cau;rTotals.re+=re;rTotals.ku+=ku;rTotals.won+=wonC;
+
+    var reR=cau>0?Math.round(re/cau*100):null;
+    var kuR=re>0?Math.round(ku/re*100):null;
+    // クロ成約率：その週にkuroDateがある決着済み案件
+    var kuDecidedArr=cases.filter(function(c){
+      if(!c.kuroNextDate||!c.kuroDone)return false;
+      if(getMonth(c.kuroNextDate)!==currentMonth)return false;
+      var d=parseInt(c.kuroNextDate.split('-')[2]||0);
+      return d>=wk.start&&d<=wk.end&&c.status!=='active';
+    });
+    var kuDecided=kuDecidedArr.length;
+    var wonFromKuro=kuDecidedArr.filter(function(c){return c.status==='won';}).length;
+    var clR=kuDecided>0?Math.round(wonFromKuro/kuDecided*100):null;
+    var isCur=today.getFullYear()===yr&&today.getMonth()===mo&&today.getDate()>=wk.start&&today.getDate()<=wk.end;
+
+    function rateCell(val,tgt){
+      var col=val===null?'#ccc':achColor(val>=tgt?100:Math.round(val/tgt*100));
+      var disp=val===null?'-':val+'%';
+      return '<td style="border-left:1px solid #e2ddd4;color:#7a7060">'+tgt+'%</td>'+
+        '<td style="color:'+col+';font-weight:500">'+disp+'</td>';
+    }
+
+    // カウ失注・CXL内訳（アポ日がこの週の案件）
+    var wkLostKau=wc.filter(function(c){return c.status==='lost'&&c.lostStage==='カウ'&&c.lostType!=='cxl';}).length;
+    var wkCxl=wc.filter(function(c){return c.status==='lost'&&c.lostType==='cxl';}).length;
+
+    rt+='<tr style="'+(isCur?'background:#fffef0;font-weight:500':'')+'">';
+    rt+='<td style="font-weight:500">第'+wk.num+'週</td>';
+    rt+='<td style="font-size:10px;color:#7a7060">'+wk.start+'〜'+wk.end+'日</td>';
+    rt+=rateCell(reR,tgtRekau);
+    rt+=rateCell(kuR,tgtKuro);
+    rt+=rateCell(clR,tgtClose);
+    rt+='</tr>';
+  });
+
+  var tReR=rTotals.cau>0?Math.round(rTotals.re/rTotals.cau*100):null;
+  var tKuR=rTotals.re>0?Math.round(rTotals.ku/rTotals.re*100):null;
+  var tClR=rTotals.ku>0?Math.round(rTotals.won/rTotals.ku*100):null;
+
+  function totalRateCell(val,tgt){
+    var col=val===null?'rgba(255,255,255,0.4)':achColorDark(val>=tgt?100:Math.round(val/tgt*100));
+    return '<td style="border-left:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5)">'+tgt+'%</td>'+
+      '<td style="color:'+col+';font-weight:500">'+(val!==null?val+'%':'-')+'</td>';
+  }
+
+  var totalLostKau=mc.filter(function(c){return c.status==='lost'&&c.lostStage==='カウ'&&c.lostType!=='cxl';}).length;
+  var totalCxl=mc.filter(function(c){return c.status==='lost'&&c.lostType==='cxl';}).length;
+  rt+='<tr style="background:#16213e">';
+  rt+='<td colspan="2" style="color:rgba(255,255,255,0.8);font-weight:500;padding-left:8px">合計</td>';
+  rt+=totalRateCell(tReR,tgtRekau);
+  rt+=totalRateCell(tKuR,tgtKuro);
+  rt+=totalRateCell(tClR,tgtClose);
+  rt+='</tr></tbody></table></div></div>';
+
+  // 失注内訳テーブル（ステージ別）
+  // まず月合計を計算
+  var totalByStage={
+    cauLost:mc.filter(function(c){return c.status==='lost'&&c.lostStage==='カウ'&&c.lostType!=='cxl';}).length,
+    cauCxl:mc.filter(function(c){return c.status==='lost'&&c.lostStage==='カウ'&&c.lostType==='cxl';}).length,
+    rekauLost:mc.filter(function(c){return c.status==='lost'&&(c.lostStage==='再カウ'||c.lostStage==='再々カウ')&&c.lostType!=='cxl';}).length,
+    rekauCxl:mc.filter(function(c){return c.status==='lost'&&(c.lostStage==='再カウ'||c.lostStage==='再々カウ')&&c.lostType==='cxl';}).length,
+    kuroLost:mc.filter(function(c){return c.status==='lost'&&(c.lostStage==='クロ'||c.lostStage==='再クロ')&&c.lostType!=='cxl';}).length,
+    kuroCxl:mc.filter(function(c){return c.status==='lost'&&(c.lostStage==='クロ'||c.lostStage==='再クロ')&&c.lostType==='cxl';}).length,
+  };
+
+  rt+='<div style="margin-top:10px"><div style="font-size:10px;color:#7a7060;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">ステージ別 失注・CXL内訳</div>';
+  rt+='<div class="sheet-wrap"><table style="table-layout:auto;min-width:100%"><thead>';
+  // グループヘッダー
+  rt+='<tr style="background:#1a1a2e">';
+  rt+='<th style="color:rgba(255,255,255,0.5)">週</th>';
+  rt+='<th style="color:rgba(255,255,255,0.5)">期間</th>';
+  rt+='<th colspan="3" style="color:#f08080;border-left:1px solid rgba(255,255,255,0.1)">カウ落ち</th>';
+  rt+='<th colspan="3" style="color:#FFD9A8;border-left:1px solid rgba(255,255,255,0.1)">再カウ落ち</th>';
+  rt+='<th colspan="3" style="color:#b39ddb;border-left:1px solid rgba(255,255,255,0.1)">クロ落ち</th>';
+  rt+='</tr>';
+  // 合計行
+  rt+='<tr style="background:#2a2a3e">';
+  rt+='<td colspan="2" style="color:rgba(255,255,255,0.7);font-size:11px;font-weight:500;padding-left:8px">合計</td>';
+  var tCau=mc.length;
+  var tRekau=cases.filter(function(c){return c.rekauDone&&c.nextDate&&getMonth(c.nextDate)===currentMonth;}).length;
+  var tKuro=cases.filter(function(c){return c.kuroDone&&c.kuroNextDate&&getMonth(c.kuroNextDate)===currentMonth;}).length;
+  rt+='<td style="border-left:1px solid rgba(255,255,255,0.1);color:'+(totalByStage.cauLost>0?'#f08080':'rgba(255,255,255,0.3)')+';font-weight:500">'+(totalByStage.cauLost||'-')+'</td>';
+  rt+='<td style="color:'+(totalByStage.cauCxl>0?'#b39ddb':'rgba(255,255,255,0.3)')+'">'+(totalByStage.cauCxl||'-')+'</td>';
+  rt+='<td style="color:rgba(255,255,255,0.4);font-size:10px">'+tCau+'件</td>';
+  rt+='<td style="border-left:1px solid rgba(255,255,255,0.1);color:'+(totalByStage.rekauLost>0?'#f08080':'rgba(255,255,255,0.3)')+';font-weight:500">'+(totalByStage.rekauLost||'-')+'</td>';
+  rt+='<td style="color:'+(totalByStage.rekauCxl>0?'#b39ddb':'rgba(255,255,255,0.3)')+'">'+(totalByStage.rekauCxl||'-')+'</td>';
+  rt+='<td style="color:rgba(255,255,255,0.4);font-size:10px">'+tRekau+'件</td>';
+  rt+='<td style="border-left:1px solid rgba(255,255,255,0.1);color:'+(totalByStage.kuroLost>0?'#f08080':'rgba(255,255,255,0.3)')+';font-weight:500">'+(totalByStage.kuroLost||'-')+'</td>';
+  rt+='<td style="color:'+(totalByStage.kuroCxl>0?'#b39ddb':'rgba(255,255,255,0.3)')+'">'+(totalByStage.kuroCxl||'-')+'</td>';
+  rt+='<td style="color:rgba(255,255,255,0.4);font-size:10px">'+tKuro+'件</td>';
+  rt+='</tr>';
+  // サブヘッダー
+  rt+='<tr>';
+  rt+='<th></th><th></th>';
+  rt+='<th style="font-size:10px;border-left:1px solid #e2ddd4">失注</th><th style="font-size:10px">CXL</th><th style="font-size:10px;color:#7a7060">カウ数</th>';
+  rt+='<th style="font-size:10px;border-left:1px solid #e2ddd4">失注</th><th style="font-size:10px">CXL</th><th style="font-size:10px;color:#7a7060">再カウ数</th>';
+  rt+='<th style="font-size:10px;border-left:1px solid #e2ddd4">失注</th><th style="font-size:10px">CXL</th><th style="font-size:10px;color:#7a7060">クロ数</th>';
+  rt+='</tr></thead><tbody>';
+
+  var bkTotals={lostKau:0,cxl:0,cau:0};
+  weeks.forEach(function(wk){
+    var wc=mc.filter(function(c){var day=parseInt((c.date||'').split('-')[2]||0);return day>=wk.start&&day<=wk.end;});
+    var wkCauLost=wc.filter(function(c){return c.status==='lost'&&c.lostStage==='カウ'&&c.lostType!=='cxl';}).length;
+    var wkCauCxl=wc.filter(function(c){return c.status==='lost'&&c.lostStage==='カウ'&&c.lostType==='cxl';}).length;
+    var wkRekauLost=wc.filter(function(c){return c.status==='lost'&&(c.lostStage==='再カウ'||c.lostStage==='再々カウ')&&c.lostType!=='cxl';}).length;
+    var wkRekauCxl=wc.filter(function(c){return c.status==='lost'&&(c.lostStage==='再カウ'||c.lostStage==='再々カウ')&&c.lostType==='cxl';}).length;
+    var wkKuroLost=wc.filter(function(c){return c.status==='lost'&&(c.lostStage==='クロ'||c.lostStage==='再クロ')&&c.lostType!=='cxl';}).length;
+    var wkKuroCxl=wc.filter(function(c){return c.status==='lost'&&(c.lostStage==='クロ'||c.lostStage==='再クロ')&&c.lostType==='cxl';}).length;
+    var isCur=today.getFullYear()===yr&&today.getMonth()===mo&&today.getDate()>=wk.start&&today.getDate()<=wk.end;
+    function lCell(v,bl){return '<td style="'+(bl?'border-left:1px solid #e2ddd4;':'')+';color:'+(v>0?'#8B1A1A':'#ccc')+';font-weight:'+(v>0?'500':'400')+'">'+(v>0?v:'-')+'</td>';}
+    function cCell(v){return '<td style="color:'+(v>0?'#534ab7':'#ccc')+'">'+(v>0?v:'-')+'</td>';}
+    rt+='<tr style="'+(isCur?'background:#fffef0;font-weight:500':'')+'">';
+    rt+='<td style="font-weight:500">第'+wk.num+'週</td>';
+    rt+='<td style="font-size:10px;color:#7a7060">'+wk.start+'〜'+wk.end+'日</td>';
+    // 再カウ数：rekauDateがこの週に入る全案件
+    var wkRekauDone=cases.filter(function(c){
+      if(!c.rekauDate||!c.rekauDone)return false;
+      if(getMonth(c.rekauDate)!==currentMonth)return false;
+      var d=parseInt(c.rekauDate.split('-')[2]||0);
+      return d>=wk.start&&d<=wk.end;
+    }).length;
+    // クロ数：kuroDateがこの週に入る全案件
+    var wkKuroDone=cases.filter(function(c){
+      if(!c.kuroDate||!c.kuroDone)return false;
+      if(getMonth(c.kuroDate)!==currentMonth)return false;
+      var d=parseInt(c.kuroDate.split('-')[2]||0);
+      return d>=wk.start&&d<=wk.end;
+    }).length;
+    rt+=lCell(wkCauLost,true)+cCell(wkCauCxl)+'<td style="font-size:10px;color:#7a7060">'+wc.length+'件</td>';
+    rt+=lCell(wkRekauLost,true)+cCell(wkRekauCxl)+'<td style="font-size:10px;color:#7a7060">'+(wkRekauDone>0?wkRekauDone+'件':'-')+'</td>';
+    rt+=lCell(wkKuroLost,true)+cCell(wkKuroCxl)+'<td style="font-size:10px;color:#7a7060">'+(wkKuroDone>0?wkKuroDone+'件':'-')+'</td>';
+    rt+='</tr>';
+  });
+
+  rt+='</tbody></table></div></div>';
+
+  var monthTabsHTML='<div class="month-tabs"><button class="month-tb" onclick="addPrevMonth()" style="color:#7a7060">← 前月追加</button>'+
+    months.map(function(m){return '<button class="month-tb'+(m===currentMonth?' active':'')+'" data-m="'+m+'" onclick="setMonth(this.dataset.m)">'+monthLabel(m)+'</button>';}).join('')+
+    '<button class="month-tb" onclick="addNextMonth()" style="color:#c9a84c;border-color:#c9a84c">翌月 →</button></div>';
+
+  document.getElementById('main-area').innerHTML=monthTabsHTML+formHTML+t+ft+rt;
+}
+function renderDash(){
+  var cases=load();
+  var allMc=monthCases();
+  var mc=allMc.filter(function(c){return c.type==='通常アポ';});
+  var allNormal=cases.filter(function(c){return c.type==='通常アポ';}); // 月をまたいだ再カウ集計用（元のアポ日で絞らない）
+  var months=getMonths();
+  var goal=loadGoal();
+  function getMGoal(k){return parseInt(localStorage.getItem(k+'_'+currentMonth)||localStorage.getItem(k)||'0')||0;}
+  var mCauGoal=getMGoal('mg_cau'),mReGoal=getMGoal('mg_re'),mKuGoal=getMGoal('mg_ku');
+
+  var allWon=cases.filter(function(c){return c.status==='won';});
+  var wonThisMonth=allWon.filter(function(c){return getMonth(c.wonDate)===currentMonth;});
+  var revenue=wonThisMonth.reduce(function(s,c){return s+(c.amount||0);},0);
+
+  // 今月の実績（カウ・再カウ・クロ）※再カウ・クロは、元のアポ日がその月でなくても、
+  // 再カウ予定日／クロ予定日がその月ならカウントする（月をまたぐケースに対応）
+  var mCauActual=mc.length;
+  var mReActual=allNormal.filter(function(c){return c.nextDate&&c.rekauDone&&getMonth(c.nextDate)===currentMonth;}).length;
+  var mKuActual=cases.filter(function(c){return c.kuroNextDate&&c.kuroDone&&getMonth(c.kuroNextDate)===currentMonth;}).length;
+
+  var monthTabs='<button class="month-tb" onclick="addPrevMonth()" style="color:#7a7060">← 前月追加</button>'+
+    months.map(function(m){return '<button class="month-tb'+(m===currentMonth?' active':'')+'" onclick="setMonth(\''+m+'\')">'+monthLabel(m)+'</button>';}).join('')+
+    '<button class="month-tb" onclick="addNextMonth()" style="color:#c9a84c;border-color:#c9a84c">翌月 →</button>';
+
+  // ブロック1：全体の目標売上（週間ノルマと同じ「あと◯万」の見せ方に統一）
+  var pctDone=goal>0?Math.min(100,Math.round(revenue/goal*100)):0;
+  var pfCol=pctDone>=100?'#2e7d52':pctDone>=60?'#c9a84c':'#a32d2d';
+  var monthRevRemain=Math.max(0,goal-revenue);
+  var goalHTML='<div class="db-block full"><div class="db-label">今月の目標売上（'+monthLabel(currentMonth)+'）</div>'+
+    '<div class="tgt-row"><label>月間目標</label><input type="number" id="gi" value="'+(goal||'')+'" placeholder="円" min="0"><span style="font-size:11px;color:#7a7060">円</span><button onclick="setGoal()">設定</button></div>';
+  if(goal>0){
+    goalHTML+='<div style="background:#fff;border:0.5px solid #e2ddd4;border-radius:8px;padding:14px;text-align:center;margin-top:10px">'+
+      '<div style="font-size:11px;color:#7a7060;margin-bottom:6px">今月の残り</div>'+
+      '<div style="font-size:30px;font-weight:700;color:'+pfCol+'">'+(monthRevRemain<=0?'✓達成':'あと¥'+(monthRevRemain/10000).toFixed(0)+'万')+'</div>'+
+      '<div style="font-size:11px;color:#7a7060;margin-top:4px">目標¥'+(goal/10000).toFixed(0)+'万中 ¥'+(revenue/10000).toFixed(0)+'万確保（'+pctDone+'%）</div>'+
+      '</div>'+
+      '<div class="ptrack" style="margin-top:10px"><div class="pfill" style="width:'+pctDone+'%;background:'+pfCol+'"></div></div>';
+  } else {
+    goalHTML+='<div style="font-size:12px;color:#7a7060;margin-top:8px">目標金額を入力してください</div>';
+  }
+  goalHTML+='</div>';
+
+  // ブロック2：カウ・再カウ・クロ 月間目標 vs 実績
+  function countCard(label,goalV,actualV){
+    var pctV=goalV>0?Math.round(actualV/goalV*100):null;
+    var col=pctV===null?'#7a7060':pctV>=100?'#2e7d52':pctV>=60?'#c9a84c':'#a32d2d';
+    return '<div style="background:#fff;border:0.5px solid #e2ddd4;border-radius:8px;padding:12px;text-align:center">'+
+      '<div style="font-size:11px;color:#7a7060;margin-bottom:6px">'+label+'</div>'+
+      '<div style="font-size:22px;font-weight:700;color:'+col+'">'+actualV+'<span style="font-size:13px;color:#7a7060;font-weight:400"> ／ '+(goalV||'—')+'</span></div>'+
+      (pctV!==null?'<div style="font-size:11px;color:'+col+';margin-top:2px">'+pctV+'%</div>':'<div style="font-size:10px;color:#ccc;margin-top:2px">目標未設定</div>')+
+      '</div>';
+  }
+  var countHTML='<div class="db-block full"><div class="db-label">今月の実績（カウ・再カウ・クロ）</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'+
+    countCard('カウ数',mCauGoal,mCauActual)+countCard('再カウ数',mReGoal,mReActual)+countCard('クロ数',mKuGoal,mKuActual)+
+    '</div>'+
+    (mCauGoal===0&&mReGoal===0&&mKuGoal===0?'<div style="font-size:11px;color:#7a7060;margin-top:8px">※目標件数は「週次」タブの月間目標欄で設定できます</div>':'')+
+    '</div>';
+
+  // ブロック2.5：全体で失注していない案件数（月をまたいで、今どれだけ弾があるか）
+  var allActive=cases.filter(function(c){return c.status==='active';});
+  var rankOrder=['A','B','C','D'];
+  var pipeRankHTML=rankOrder.map(function(r){
+    var n=allActive.filter(function(c){return c.rank===r;}).length;
+    return '<div style="text-align:center"><span class="rk rk-'+r+'">'+r+'</span><div style="font-size:16px;font-weight:700;color:#1a1a2e;margin-top:4px">'+n+'件</div></div>';
+  }).join('');
+  var pipelineHTML='<div class="db-block full"><div class="db-label">今、失注していない案件（全体）</div>'+
+    '<div style="text-align:center;margin-bottom:10px">'+
+    '<div style="font-size:32px;font-weight:700;color:#1a1a2e">'+allActive.length+'<span style="font-size:14px;color:#7a7060;font-weight:400">件</span></div>'+
+    '<div style="font-size:11px;color:#7a7060;margin-top:2px">成約にも失注にもなっていない、進行中のお客様の数（月をまたいで全期間）</div>'+
+    '</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'+pipeRankHTML+'</div>'+
+    '</div>';
+
+  // ブロック3：今週のノルマ（表示中が今月の時だけ算出）
+  var isRealCurrentMonth=currentMonth===getMonth(isoToday());
+  var weekHTML='';
+  var lineReportHTML='';
+  if(!isRealCurrentMonth){
+    weekHTML='<div class="db-block full"><div class="db-label">今週のノルマ</div>'+
+      '<div style="font-size:12px;color:#7a7060">今月（'+monthLabel(getMonth(isoToday()))+'）を表示すると、今週のノルマが確認できます</div></div>';
+  } else {
+    var yrW=parseInt(currentMonth.split('-')[0]),moW=parseInt(currentMonth.split('-')[1])-1;
+    var lastDayW=new Date(yrW,moW+1,0).getDate();
+    var weeksW=[];var dW=1;
+    while(dW<=lastDayW){
+      var sdW=new Date(yrW,moW,dW);var dowW=sdW.getDay();var toSatW=dowW===0?6:6-dowW+1;
+      var edW=Math.min(dW+toSatW,lastDayW);weeksW.push({start:dW,end:edW});dW=edW+1;
+    }
+    function allocateW(monthly,weeksArr,totalDays){
+      if(!monthly||!weeksArr.length)return weeksArr.map(function(){return 0;});
+      var exact=weeksArr.map(function(wk){return monthly*(wk.end-wk.start+1)/totalDays;});
+      var floored=exact.map(function(v){return Math.floor(v);});
+      var remainder=monthly-floored.reduce(function(a,b){return a+b;},0);
+      var idx=exact.map(function(v,i){return i;});
+      idx.sort(function(a,b){return (exact[b]-floored[b])-(exact[a]-floored[a]);});
+      for(var i=0;i<remainder;i++)floored[idx[i]]++;
+      return floored;
+    }
+    var wkCau=allocateW(mCauGoal,weeksW,lastDayW);
+    var wkRe=allocateW(mReGoal,weeksW,lastDayW);
+    var wkKu=allocateW(mKuGoal,weeksW,lastDayW);
+    var wkRev=allocateW(goal,weeksW,lastDayW);
+    var todayDateW=new Date().getDate();
+    var wi=weeksW.findIndex(function(wk){return todayDateW>=wk.start&&todayDateW<=wk.end;});
+    if(wi<0)wi=weeksW.length-1;
+    var thisWeek=weeksW[wi];
+
+    // 過去の週の実績（達成できたかどうか）を集計するヘルパー
+    function inRange(dateStr,wk){var day=parseInt((dateStr||'').split('-')[2]||0);return day>=wk.start&&day<=wk.end;}
+    function weekAchieved(wk,isCurrent){
+      var cauN=mc.filter(function(c){return c.date&&inRange(c.date,wk);}).length;
+      var reDoneN=allNormal.filter(function(c){return c.nextDate&&c.rekauDone&&getMonth(c.nextDate)===currentMonth&&inRange(c.nextDate,wk);}).length;
+      var reSchedN=isCurrent?allNormal.filter(function(c){return c.nextDate&&!c.rekauDone&&c.status==='active'&&getMonth(c.nextDate)===currentMonth&&inRange(c.nextDate,wk);}).length:0;
+      var kuDoneN=cases.filter(function(c){return c.kuroNextDate&&c.kuroDone&&getMonth(c.kuroNextDate)===currentMonth&&inRange(c.kuroNextDate,wk);}).length;
+      var kuSchedN=isCurrent?cases.filter(function(c){return c.kuroNextDate&&!c.kuroDone&&c.status==='active'&&getMonth(c.kuroNextDate)===currentMonth&&inRange(c.kuroNextDate,wk);}).length:0;
+      var revN=allWon.filter(function(c){return c.wonDate&&getMonth(c.wonDate)===currentMonth&&inRange(c.wonDate,wk);}).reduce(function(s,c){return s+(c.amount||0);},0);
+      return {cau:cauN,re:reDoneN+reSchedN,ku:kuDoneN+kuSchedN,rev:revN};
+    }
+    // 今週より前の週の未達分を、週をまたいで積み上げてビハインドとして繰り越す（週次タブと同じ方式）
+    var behindCau=0,behindRe=0,behindKu=0,behindRev=0;
+    for(var wpi=0;wpi<wi;wpi++){
+      var pastAch=weekAchieved(weeksW[wpi],false);
+      var effCau=wkCau[wpi]+behindCau,effRe=wkRe[wpi]+behindRe,effKu=wkKu[wpi]+behindKu,effRev=wkRev[wpi]+behindRev;
+      behindCau=Math.max(0,effCau-pastAch.cau);
+      behindRe=Math.max(0,effRe-pastAch.re);
+      behindKu=Math.max(0,effKu-pastAch.ku);
+      behindRev=Math.max(0,effRev-pastAch.rev);
+    }
+    var wTargetCau=wkCau[wi]+behindCau,wTargetRe=wkRe[wi]+behindRe,wTargetKu=wkKu[wi]+behindKu,wTargetRev=wkRev[wi]+behindRev;
+
+    var cauThisWeek=mc.filter(function(c){var day=parseInt((c.date||'').split('-')[2]||0);return day>=thisWeek.start&&day<=thisWeek.end;}).length;
+    var reDoneThisWeek=allNormal.filter(function(c){if(!c.nextDate||!c.rekauDone)return false;if(getMonth(c.nextDate)!==currentMonth)return false;var day=parseInt(c.nextDate.split('-')[2]||0);return day>=thisWeek.start&&day<=thisWeek.end;}).length;
+    var reSchedThisWeek=allNormal.filter(function(c){if(!c.nextDate||c.rekauDone||c.status!=='active')return false;if(getMonth(c.nextDate)!==currentMonth)return false;var day=parseInt(c.nextDate.split('-')[2]||0);return day>=thisWeek.start&&day<=thisWeek.end;}).length;
+    var kuDoneThisWeek=cases.filter(function(c){if(!c.kuroNextDate||!c.kuroDone)return false;if(getMonth(c.kuroNextDate)!==currentMonth)return false;var day=parseInt(c.kuroNextDate.split('-')[2]||0);return day>=thisWeek.start&&day<=thisWeek.end;}).length;
+    var kuSchedThisWeek=cases.filter(function(c){if(!c.kuroNextDate||c.kuroDone||c.status!=='active')return false;if(getMonth(c.kuroNextDate)!==currentMonth)return false;var day=parseInt(c.kuroNextDate.split('-')[2]||0);return day>=thisWeek.start&&day<=thisWeek.end;}).length;
+    var revThisWeek=allWon.filter(function(c){if(!c.wonDate||getMonth(c.wonDate)!==currentMonth)return false;var day=parseInt(c.wonDate.split('-')[2]||0);return day>=thisWeek.start&&day<=thisWeek.end;}).reduce(function(s,c){return s+(c.amount||0);},0);
+
+    var cauRemain=Math.max(0,wTargetCau-cauThisWeek);
+    var reRemain=Math.max(0,wTargetRe-(reDoneThisWeek+reSchedThisWeek));
+    var kuRemain=Math.max(0,wTargetKu-(kuDoneThisWeek+kuSchedThisWeek));
+    var revRemain=Math.max(0,wTargetRev-revThisWeek);
+
+    var weekEndLabel=(moW+1)+'/'+thisWeek.end;
+    var revPct=wTargetRev>0?Math.min(100,Math.round(revThisWeek/wTargetRev*100)):0;
+
+    function targetLabel(base,behind){return behind>0?base+'+'+behind:''+base;}
+    function miniBar(pct,barCol){
+      return '<div style="height:5px;background:rgba(255,255,255,0.12);border-radius:3px;overflow:hidden;margin-top:8px">'+
+        '<div style="height:100%;width:'+pct+'%;background:'+barCol+';border-radius:3px"></div></div>';
+    }
+    function remainCard(label,remain,target,secured,base,behind){
+      var ok=target>0&&remain<=0;
+      var col=ok?'#7be8a8':remain>0?'#ffb3b3':'rgba(255,255,255,0.5)';
+      var pct=target>0?Math.min(100,Math.round(secured/target*100)):0;
+      var barCol=ok?'#7be8a8':'#c9a84c';
+      return '<div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:14px;text-align:center">'+
+        '<div style="font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:8px">'+label+'</div>'+
+        '<div style="font-size:30px;font-weight:800;color:'+col+'">'+(ok?'✓':remain>0?'あと'+remain:'—')+'</div>'+
+        '<div style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:4px">目標'+targetLabel(base,behind)+'件中 '+secured+'件確保</div>'+
+        (behind>0?'<div style="font-size:10px;color:#ffb3b3;margin-top:2px">先週までの未達'+behind+'件繰り越し</div>':'')+
+        miniBar(pct,barCol)+
+        '</div>';
+    }
+    function revCard(remain,target,secured,base,behind){
+      var ok=target>0&&remain<=0;
+      var col=ok?'#7be8a8':remain>0?'#ffb3b3':'rgba(255,255,255,0.5)';
+      var pct=target>0?Math.min(100,Math.round(secured/target*100)):0;
+      var barCol=ok?'#7be8a8':'#c9a84c';
+      return '<div style="background:rgba(201,168,76,0.14);border:1px solid rgba(201,168,76,0.4);border-radius:10px;padding:14px;text-align:center">'+
+        '<div style="font-size:12px;color:#e8d9ae;margin-bottom:8px">売上</div>'+
+        '<div style="font-size:30px;font-weight:800;color:'+col+'">'+(ok?'✓':remain>0?'あと¥'+(remain/10000).toFixed(0)+'万':'—')+'</div>'+
+        '<div style="font-size:11px;color:#e8d9ae;margin-top:4px">目標¥'+targetLabel(Math.round(base/10000),Math.round(behind/10000))+'万中 ¥'+(secured/10000).toFixed(0)+'万確保</div>'+
+        (behind>0?'<div style="font-size:10px;color:#ffb3b3;margin-top:2px">先週までの未達¥'+(behind/10000).toFixed(0)+'万繰り越し</div>':'')+
+        miniBar(pct,barCol)+
+        '</div>';
+    }
+    weekHTML='<div class="db-block full" style="background:#1a1a2e;border:none;padding:20px">'+
+      '<div style="font-size:13px;color:#c9a84c;font-weight:700;letter-spacing:.04em;margin-bottom:2px">🎯 今週のノルマ</div>'+
+      '<div style="font-size:11px;color:rgba(255,255,255,0.45);margin-bottom:14px">〜'+weekEndLabel+'（今週中）にこれだけ確保する</div>'+
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">'+
+      revCard(revRemain,wTargetRev,revThisWeek,wkRev[wi],behindRev)+
+      remainCard('カウ',cauRemain,wTargetCau,cauThisWeek,wkCau[wi],behindCau)+
+      remainCard('再カウ',reRemain,wTargetRe,reDoneThisWeek+reSchedThisWeek,wkRe[wi],behindRe)+
+      remainCard('クロ',kuRemain,wTargetKu,kuDoneThisWeek+kuSchedThisWeek,wkKu[wi],behindKu)+
+      '</div>'+
+      '<div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:12px">「確保」＝実施済み（売上は確定分）＋今週中に予定済み。先週までの未達分は今週の目標に上乗せされています。</div>'+
+      '</div>';
+
+    // LINE報告用テキストを作成（先輩に送る用。進行中の案件数は含めない）
+    var wdays=['日','月','火','水','木','金','土'];
+    var todayObj=new Date();
+    var todayLabel=(todayObj.getMonth()+1)+'/'+todayObj.getDate()+'('+wdays[todayObj.getDay()]+')';
+    var reportText='【'+todayLabel+' 営業報告】\n\n';
+    reportText+='■今月の目標売上\n';
+    reportText+='¥'+(goal/10000).toFixed(0)+'万中 ¥'+(revenue/10000).toFixed(0)+'万（'+pctDone+'%）→ '+(monthRevRemain<=0?'達成済み':'あと¥'+(monthRevRemain/10000).toFixed(0)+'万')+'\n\n';
+    reportText+='■今週のノルマ（〜'+weekEndLabel+'）\n';
+    reportText+='売上：目標¥'+targetLabel(Math.round(wkRev[wi]/10000),Math.round(behindRev/10000))+'万 → 確保¥'+(revThisWeek/10000).toFixed(0)+'万（'+(revRemain<=0?'達成':'あと¥'+(revRemain/10000).toFixed(0)+'万')+'）\n';
+    reportText+='カウ：目標'+targetLabel(wkCau[wi],behindCau)+'件 → 確保'+cauThisWeek+'件（'+(cauRemain<=0?'達成':'あと'+cauRemain+'件')+'）\n';
+    reportText+='再カウ：目標'+targetLabel(wkRe[wi],behindRe)+'件 → 確保'+(reDoneThisWeek+reSchedThisWeek)+'件（'+(reRemain<=0?'達成':'あと'+reRemain+'件')+'）\n';
+    reportText+='クロ：目標'+targetLabel(wkKu[wi],behindKu)+'件 → 確保'+(kuDoneThisWeek+kuSchedThisWeek)+'件（'+(kuRemain<=0?'達成':'あと'+kuRemain+'件')+'）\n\n';
+    reportText+='■今月の実績\n';
+    reportText+='カウ '+mCauActual+'/'+(mCauGoal||'-')+'件・再カウ '+mReActual+'/'+(mReGoal||'-')+'件・クロ '+mKuActual+'/'+(mKuGoal||'-')+'件';
+
+    lineReportHTML='<div class="db-block full">'+
+      '<div class="db-label">LINE報告テキスト</div>'+
+      '<textarea id="line-report-text" readonly style="width:100%;min-height:220px;font-size:12px;line-height:1.6;padding:10px;border:0.5px solid #e2ddd4;border-radius:8px;box-sizing:border-box;font-family:inherit;color:#1a1a2e;background:#f7f6f2">'+
+      reportText.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+
+      '</textarea>'+
+      '<button onclick="copyLineReport()" style="margin-top:8px;width:100%">この内容をコピー</button>'+
+      '</div>';
+  }
+
+  document.getElementById('main-area').innerHTML=
+    '<div class="month-tabs">'+monthTabs+'</div>'+
+    '<div class="db-grid">'+
+    weekHTML+
+    '<details class="db-block full" style="padding:0;border:none;background:none">'+
+    '<summary style="cursor:pointer;font-size:12px;color:#7a7060;padding:10px 4px;list-style:none">▾ その他の指標（今月の目標・案件数など）を見る</summary>'+
+    '<div class="db-grid" style="margin-top:4px">'+goalHTML+pipelineHTML+countHTML+lineReportHTML+'</div>'+
+    '</details>'+
+    '</div>';
+}
+function setGoal(){var v=parseInt(document.getElementById('gi').value)||0;saveGoal(v);renderDash();}
+function copyLineReport(){
+  var ta=document.getElementById('line-report-text');
+  if(!ta)return;
+  ta.style.display='block';
+  ta.select();
+  ta.setSelectionRange(0,99999);
+  function done(){alert('コピーしました。LINEに貼り付けてください。');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done).catch(function(){
+      try{document.execCommand('copy');done();}catch(e){alert('コピーに失敗しました。テキストを選択して手動でコピーしてください。');}
+    });
+  } else {
+    try{document.execCommand('copy');done();}catch(e){alert('コピーに失敗しました。テキストを選択して手動でコピーしてください。');}
+  }
+}
+
+/* CALENDAR */
+function openCal(id,field,iso,align){
+  var key=id+'-'+field;
+  if(calState&&calState.key===key){closeCal();return;}
+  var d=iso&&iso.indexOf('-')!==-1?new Date(iso):new Date();
+  calState={id:id,field:field,key:key,year:d.getFullYear(),month:d.getMonth(),align:align||'l'};
+  renderCalPopup();
+}
+function closeCal(){calState=null;var p=document.getElementById('cal-popup');if(p)p.remove();}
+function renderCalPopup(){
+  var old=document.getElementById('cal-popup');if(old)old.remove();
+  var anchor=document.getElementById('ca-'+calState.id+'-'+calState.field);if(!anchor)return;
+  var year=calState.year,month=calState.month,id=calState.id,field=calState.field,align=calState.align;
+  var lastDay=new Date(year,month+1,0).getDate();
+  var startDow=new Date(year,month,1).getDay();
+  var todayStr=isoToday();
+  var c=load().find(function(x){return x.id===id;});var sel=c?toISO(c[field]):'';
+  var mN=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  var days='<div class="cd dow">日</div><div class="cd dow">月</div><div class="cd dow">火</div><div class="cd dow">水</div><div class="cd dow">木</div><div class="cd dow">金</div><div class="cd dow">土</div>';
+  for(var i=0;i<startDow;i++)days+='<div class="cd emp"></div>';
+  for(var d2=1;d2<=lastDay;d2++){
+    var iso=year+'-'+String(month+1).padStart(2,'0')+'-'+String(d2).padStart(2,'0');
+    days+='<div class="cd'+(iso===todayStr?' today':'')+(iso===sel?' sel':'')+'" onclick="pickDate(\''+iso+'\')">'+d2+'</div>';
+  }
+  var p=document.createElement('div');
+  p.id='cal-popup';p.className='cal-popup'+(align==='r'?' r':'');
+  p.innerHTML='<div class="cal-head"><button class="cal-nav" onclick="calNav(-1)">‹</button><span class="cal-title">'+year+'年 '+mN[month]+'</span><button class="cal-nav" onclick="calNav(1)">›</button></div><div class="cal-grid">'+days+'</div>';
+  p.addEventListener('mousedown',function(e){e.stopPropagation();});
+  anchor.style.position='relative';anchor.appendChild(p);
+}
+function calNav(dir){calState.month+=dir;if(calState.month>11){calState.month=0;calState.year++;}if(calState.month<0){calState.month=11;calState.year--;}renderCalPopup();}
+function pickDate(iso){
+  var c=load();var i=c.findIndex(function(x){return x.id===calState.id;});
+  if(i>=0){
+    c[i][calState.field]=iso;
+    // 日付が入ったらステージを自動更新（現在のステージより先のものは無条件で移動）
+    var f=calState.field;
+    var stageOrder={'カウ':0,'再カウ':1,'再々カウ':2,'クロ':3,'再クロ':4,'言質':5};
+    var curIdx=stageOrder[c[i].stage]||0;
+    if(f==='nextDate'&&curIdx<1)c[i].stage='再カウ';
+    else if(f==='rekauDate'&&curIdx<2)c[i].stage='再々カウ';
+    else if(f==='kuroNextDate'&&curIdx<3)c[i].stage='クロ';
+    else if(f==='kuroDate'&&curIdx<4)c[i].stage='再クロ';
+    save(c);
+  }
+  closeCal();renderKPI();if(currentTab==='client')renderClient();else renderMain();
+}
+document.addEventListener('mousedown',function(){if(calState)closeCal();});
+
+var dn=new Date();
+document.getElementById('hdate').textContent=dn.getFullYear()+'/'+(dn.getMonth()+1).toString().padStart(2,'0')+'/'+dn.getDate().toString().padStart(2,'0');
+migrate();
+renderKPI();
+renderMain();
+</script>
+
+</body>
+</html>
