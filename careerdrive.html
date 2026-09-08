@@ -1887,15 +1887,57 @@ function renderDash(){
       '</div>';
   }
 
+  var dataMgmtHTML='<div class="db-block full">'+
+    '<div class="db-label">データの引っ越し（エクスポート／インポート）</div>'+
+    '<div style="font-size:11px;color:#7a7060;margin-bottom:10px">別のURL（例: 新しく公開したサイト）にデータを移すときに使います。保存データはURLごとに別々なので、引っ越すには一度書き出して、新しい方で取り込む必要があります。</div>'+
+    '<button onclick="downloadExportData()" style="width:100%;margin-bottom:6px">今のデータを書き出す（ダウンロード）</button>'+
+    '<textarea id="export-text" readonly placeholder="「書き出す」を押すとここにも表示されます（コピーもできます）" style="width:100%;min-height:80px;font-size:10px;padding:8px;border:0.5px solid #e2ddd4;border-radius:8px;box-sizing:border-box;font-family:monospace;color:#7a7060;background:#f7f6f2;margin-bottom:14px"></textarea>'+
+    '<div style="font-size:11px;color:#7a7060;margin-bottom:6px">↓ 別の場所で書き出したデータをここに貼り付けて取り込む（今のデータは上書きされます）</div>'+
+    '<textarea id="import-text" placeholder="書き出したデータ（JSON）をここに貼り付け" style="width:100%;min-height:80px;font-size:10px;padding:8px;border:0.5px solid #e2ddd4;border-radius:8px;box-sizing:border-box;font-family:monospace;margin-bottom:6px"></textarea>'+
+    '<button onclick="importAllData()" style="width:100%;background:#a32d2d;color:#fff">このデータを取り込む（上書き）</button>'+
+    '</div>';
+
   document.getElementById('main-area').innerHTML=
     '<div class="month-tabs">'+monthTabs+'</div>'+
     '<div class="db-grid">'+
     weekHTML+
     '<details class="db-block full" style="padding:0;border:none;background:none">'+
     '<summary style="cursor:pointer;font-size:12px;color:#7a7060;padding:10px 4px;list-style:none">▾ その他の指標（今月の目標・案件数など）を見る</summary>'+
-    '<div class="db-grid" style="margin-top:4px">'+goalHTML+pipelineHTML+countHTML+lineReportHTML+'</div>'+
+    '<div class="db-grid" style="margin-top:4px">'+goalHTML+pipelineHTML+countHTML+lineReportHTML+dataMgmtHTML+'</div>'+
     '</details>'+
     '</div>';
+}
+function exportAllDataText(){
+  var data={};
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);
+    data[k]=localStorage.getItem(k);
+  }
+  return JSON.stringify(data);
+}
+function downloadExportData(){
+  var json=exportAllDataText();
+  var blob=new Blob([json],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download='careerdrive_backup_'+isoToday()+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  var ta=document.getElementById('export-text');
+  if(ta)ta.value=json;
+}
+function importAllData(){
+  var ta=document.getElementById('import-text');
+  if(!ta||!ta.value.trim()){alert('貼り付けるデータがありません');return;}
+  if(!confirm('今のデータは上書きされます。よろしいですか？'))return;
+  try{
+    var data=JSON.parse(ta.value);
+    Object.keys(data).forEach(function(k){localStorage.setItem(k,data[k]);});
+    alert('取り込みました。画面を再読み込みします。');
+    location.reload();
+  }catch(e){
+    alert('データの読み込みに失敗しました。正しいエクスポートデータか確認してください。');
+  }
 }
 function setGoal(){var v=parseInt(document.getElementById('gi').value)||0;saveGoal(v);renderDash();}
 function copyLineReport(){
